@@ -280,7 +280,16 @@ button.opt:active{transform:translateY(2px);box-shadow:none}
 .rk .n{flex:1;font:21px var(--disp)}.rk .s{font:26px var(--disp);color:var(--red);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
 .rk button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
 </style>
+<style>
+#pot h3{font-size:24px}#pot .tot{font:700 40px/1.1 var(--disp);color:var(--red);margin:6px 0 2px;font-variant-numeric:tabular-nums}
+#pot .cut{display:grid;gap:0;margin:12px 0}#pot .cut>div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #e0d3ba}#pot .cut .w{flex:1;font:700 18px var(--disp)}#pot .cut .m{font:700 20px var(--disp);font-variant-numeric:tabular-nums}#pot .cut small{color:var(--mute);font-size:13px}
+#pot .set{display:grid;gap:4px;margin:10px 0}#pot .set .row{gap:8px}
+.tk{position:relative;width:min(320px,100%);aspect-ratio:8/5;margin:14px auto 6px;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(135deg,#f7eed8 0 9px,#f2e6ca 9px 18px);box-shadow:inset 0 0 0 1.5px #c9a35a,0 14px 26px -16px rgba(59,42,34,.8);display:grid;place-items:center;text-align:center;user-select:none;-webkit-user-select:none}
+.tk .r{display:grid;justify-items:center;gap:4px;padding:8px}.tk .r b{font:700 26px/1.2 var(--disp);color:var(--red)}.tk .r span{font-size:14px;color:var(--mute)}
+.tk canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .4s}
+</style>
 <section id="view-score" hidden>
+  <div class="card" id="pot" style="max-width:560px;margin:0 auto 34px"></div>
   <div class="card" style="max-width:560px;margin:0 auto">
     <h3 style="font-size:24px;margin-bottom:12px">오늘의 점수판</h3>
     <div id="rank"></div>
@@ -584,8 +593,8 @@ let actx;function chime(notes){try{actx=actx||new (window.AudioContext||window.w
 function party(){chime();try{if(window.confetti&&!matchMedia("(prefers-reduced-motion:reduce)").matches)confetti({particleCount:130,spread:90,origin:{y:.75},colors:["#e4423f","#1e7a57","#ffc93c","#ffffff","#ffd3d6"]})}catch(e){}}
 
 // ---------- 저장소 (실시간 공유, 안 되면 이 기기만) ----------
-const COLS=["players","tree","notes","votes","stage","photos","friend"];
-const C={players:{},tree:{},notes:{},votes:{},stage:{},photos:{},friend:{}};
+const COLS=["players","tree","notes","votes","stage","photos","friend","tix"];
+const C={players:{},tree:{},notes:{},votes:{},stage:{},photos:{},friend:{},tix:{}};
 let db=null,fbBase="",mode="wait",loaded=false,queue=[],chains={},dl=null,assets=null,tts=null;
 const FB_OK=/^https:\/\/[a-z0-9-]+\.(firebaseio\.com|[a-z0-9-]+\.firebasedatabase\.app)$/;
 let me=LS.get("xmas.me"),tv=false,voice=false,kind="to",toId=null,peekN=null,spinUntil=0,spunN=null,resetArmed=false,face=FACES[0],orn=ORN[0];
@@ -1618,7 +1627,7 @@ function drawBooth(){
 function drawScore(){
   const ps=P().sort((a,b)=>(b.score||0)-(a.score||0));
   $("#rank").replaceChildren(...(ps.length?ps.map((p,i)=>h("div",{class:"rk"},h("span",{class:"rkn"},String(i+1)),av(p.id,34),h("span",{class:"n"},p.name),can()&&p.id!==me?h("button",{type:"button","aria-label":p.name+"에게 박수 1점",onclick:()=>give(p.id)},"박수"):null,scoreEdit&&h("button",{type:"button","aria-label":p.name+" 1점 빼기",onclick:()=>addScore(p.id,-1)},"−"),h("span",{class:"s"},String(p.score||0)),scoreEdit&&h("button",{type:"button","aria-label":p.name+" 1점 더하기",onclick:()=>addScore(p.id,1)},"+"))):[h("p",{class:"mute"},"아직 아무도 입장하지 않았어요.")]));
-  drawTaboo();
+  drawTaboo();drawPot();
   $("#resetBtn").textContent=resetArmed?"정말 다 지울까요? 한 번 더 누르면 지워져요":"새 파티로 초기화";$("#editBtn").textContent=scoreEdit?"점수 고치기 끝":"점수 직접 고치기";
 }
 $("#resetBtn").onclick=()=>{
@@ -1626,6 +1635,63 @@ $("#resetBtn").onclick=()=>{
   resetArmed=false;if(assets)for(const p of Object.values(C.photos))assets.delete(p.a).catch(()=>{});
   for(const col of COLS)if(col!=="friend")for(const id of Object.keys(C[col]))del(col,id);toast("모두 지웠어요. 새 파티 시작!");
 };
+
+
+/* ===== 판돈과 복권: 참가비를 모아 점수만큼 나누고, 사이트 안 복권으로 점수를 뒤집는다 ===== */
+const LOT={zero:["꽝","다음 기회에"],p1:["1점","소소하게 챙겼어요",1],p2:["2점","본전이에요",2],p3:["3점","꽤 괜찮아요",3],p5:["5점","오늘 운이 좋네요",5],steal:["1등에게서 2점 뺏기","미안하지만 가져갈게요"],dbl:["내 점수 두 배","최대 10점까지 늘어요"],real:["진짜 즉석복권 1장","주최자에게 받아 가세요"]};
+const ODDS=[["zero",28],["p1",18],["p2",16],["p3",12],["p5",6],["steal",8],["dbl",4],["real",8]],TCOST=2,TMAX=5,RPRICE=1000;
+const won=n=>Math.round(n).toLocaleString("ko-KR")+"원",pot=()=>({fee:0,real:0,...(C.stage.pot||{})}),tix=()=>Object.entries(C.tix).map(([id,t])=>({id,...t}));
+const realWon=pid=>tix().filter(t=>t.s&&t.got==="real"&&(!pid||t.pid===pid)).length;
+let potOpen=null,potSig="",potArm=0,scr=null;
+// 점수 비율대로 100원 단위로 나누고, 남는 돈은 1등에게. 안 나온 진짜 복권은 순위대로 한 장씩
+function split(){
+  const p=pot();if(p.done)return p.done;const ps=P().sort((a,b)=>(b.score||0)-(a.score||0)),net=Math.max(0,p.fee*ps.length-p.real*RPRICE),pts=ps.map(q=>Math.max(0,q.score||0)),sum=pts.reduce((a,b)=>a+b,0);
+  const m=ps.map((q,i)=>Math.floor(net*(sum?pts[i]/sum:1/ps.length)/100)*100);if(m.length)m[0]+=net-m.reduce((a,b)=>a+b,0);
+  const left=Math.max(0,p.real-realWon());return ps.map((q,i)=>({pid:q.id,name:q.name,sc:q.score||0,m:m[i],r:realWon(q.id)+(ps.length?Math.floor(left/ps.length)+(i<left%ps.length?1:0):0)}));
+}
+function newTix(pid){let r=Math.random()*ODDS.reduce((a,o)=>a+o[1],0),k="zero";for(const[o,w]of ODDS){if((r-=w)<0){k=o;break}}put("tix",uid(),{pid,k,at:Date.now(),s:0})}
+function potDrop(){
+  const id=Object.keys(C.tix).filter(i=>C.tix[i].pid===me&&!C.tix[i].s).sort((a,b)=>C.tix[a].at-C.tix[b].at)[0];if(!id)return;scratch(id)}
+function reveal2(id){
+  const t=C.tix[id];if(!t||t.s)return t&&t.got;let k=t.k;const mine=C.players[me],top=P().filter(q=>q.id!==me).sort((a,b)=>(b.score||0)-(a.score||0))[0];
+  if(k==="real"&&realWon()>=pot().real)k="p3";if(k==="steal"&&(!top||(top.score||0)<2))k="p2";
+  put("tix",id,{...t,s:1,got:k});
+  if(LOT[k][2])addScore(me,LOT[k][2]);else if(k==="steal"){addScore(top.id,-2);addScore(me,2)}else if(k==="dbl")addScore(me,Math.min(10,Math.max(1,(mine&&mine.score)||0)));
+  if(k==="real"||k==="dbl"||k==="steal"||k==="p5")put("stage","feed",{t:nm(me)+" 님이 복권에서 "+LOT[k][0]+"!",at:Date.now()});return k;
+}
+function scratch(id){
+  const t=C.tix[id];if(!t||t.pid!==me)return;let k=t.k;
+  const top=P().filter(q=>q.id!==me).sort((a,b)=>(b.score||0)-(a.score||0))[0];if(k==="real"&&realWon()>=pot().real)k="p3";if(k==="steal"&&(!top||(top.score||0)<2))k="p2";
+  const res=h("div",{class:"r",role:"status"},h("b",{},LOT[k][0]),h("span",{},LOT[k][1])),cv=h("canvas",{width:640,height:400,"aria-label":"문질러서 긁는 복권"}),card=h("div",{class:"tk"},res,cv),x=cv.getContext("2d");res.style.visibility="hidden";
+  const g=x.createLinearGradient(0,0,640,400);[["0","#a9813c"],["0.3","#ecd49a"],["0.55","#b98f45"],["0.8","#f0dca6"],["1","#a07632"]].forEach(([o,c])=>g.addColorStop(+o,c));x.fillStyle=g;x.fillRect(0,0,640,400);x.strokeStyle="rgba(80,45,10,.35)";x.lineWidth=2;x.strokeRect(18,18,604,364);x.fillStyle="#5a3510";x.textAlign="center";x.font="700 44px 'Gowun Batang',serif";x.fillText("크리스마스 복권",320,196);x.font="26px 'Gowun Dodum',sans-serif";x.fillText("손가락으로 문질러 주세요",320,246);x.globalCompositeOperation="destination-out";x.lineCap=x.lineJoin="round";x.lineWidth=74;
+  const after=h("div",{class:"row",style:"justify-content:center;min-height:54px;margin-top:8px"}),seen=new Set();let on=false,done=false,last=null;
+  const open=()=>{if(done)return;done=true;const got=reveal2(id)||k;res.replaceChildren(h("b",{},LOT[got][0]),h("span",{},LOT[got][1]));cv.style.opacity=0;cv.style.pointerEvents="none";got==="zero"?chime([330,262]):party();
+    const n=tix().filter(q=>q.pid===me&&!q.s).length;after.replaceChildren(...(n?[btn("다음 복권 긁기 ("+n+"장 남음)",potDrop,"red")]:[]))};
+  const mv=e=>{if(!on||done)return;const r=cv.getBoundingClientRect(),q=[(e.clientX-r.left)/r.width*640,(e.clientY-r.top)/r.height*400];res.style.visibility="";x.beginPath();x.moveTo(...(last||q));x.lineTo(q[0]+.1,q[1]);x.stroke();const l=last||q;for(let i=0;i<=8;i++)seen.add(((l[0]+(q[0]-l[0])*i/8)/64|0)+","+((l[1]+(q[1]-l[1])*i/8)/50|0));last=q;if(seen.size>34)open()};
+  cv.addEventListener("pointerdown",e=>{e.preventDefault();on=true;last=null;try{cv.setPointerCapture(e.pointerId)}catch(z){}mv(e)});cv.addEventListener("pointermove",mv);for(const v of["pointerup","pointercancel"])cv.addEventListener(v,()=>{on=false;last=null});
+  after.append(btn("한 번에 열기",()=>{res.style.visibility="";open()},"lnk"));
+  modal(h("h3",{style:"font-size:22px;text-align:center"},"내 복권"),card,after);
+}
+function drawPot(){
+  const p=pot(),ps=P(),mine=tix().filter(t=>t.pid===me),un=mine.filter(t=>!t.s).length,rows=split(),sig=JSON.stringify([p,rows,mine.length,un,tix().length,tv,!!can(),me]);if(sig===potSig)return;potSig=sig;
+  const k=[h("h3",{},"판돈과 복권")],set=o=>put("stage","pot",{...p,...o}),total=p.fee*ps.length;
+  if(p.fee||p.real){
+    if(p.fee)k.push(h("div",{class:"tot"},won(total)),h("p",{class:"mute",style:"margin:0"},won(p.fee)+"씩 "+ps.length+"명"+(p.real?", 즉석복권 "+p.real+"장 값 "+won(p.real*RPRICE)+"은 여기서 빼요":"")));
+    if(p.fee&&p.real*RPRICE>total)k.push(h("p",{style:"margin:6px 0;color:var(--red)"},"복권 값이 판돈보다 커요. 장수를 줄여 주세요."));
+    k.push(h("p",{style:"margin:14px 0 0"},p.done?"정산이 끝났어요. 이대로 나누면 돼요.":"지금 끝나면 이렇게 나눠요."),h("div",{class:"cut"},rows.map(r=>h("div",{},h("span",{class:"w"},r.name," ",h("small",{},r.sc+"점")),r.r?h("small",{},"즉석복권 "+r.r+"장"):null,p.fee?h("span",{class:"m"},won(r.m)):null))));
+  }else k.push(h("p",{class:"mute",style:"margin:6px 0"},"참가비를 정하면 오늘 딴 점수만큼 돈을 나눠 줘요. 사이트 안 복권을 긁으면 점수가 바뀌고, 진짜 즉석복권도 나와요."));
+  if(can()&&!p.done){
+    if(un)k.push(btn("내 복권 긁기 ("+un+"장)",potDrop,"red"));
+    if(tix().length)k.push(btn("2점 내고 복권 한 장 사기",()=>{if(tix().filter(t=>t.pid===me).length>=TMAX)return toast("복권은 한 사람이 "+TMAX+"장까지예요.");if(((C.players[me]||{}).score||0)<TCOST)return toast("점수가 2점은 있어야 살 수 있어요.");addScore(me,-TCOST);newTix(me);potDrop()},"ghost"));
+    else if(ps.length>1)k.push(btn("모두에게 복권 한 장씩 나눠주기",()=>{for(const q of ps)newTix(q.id);put("stage","feed",{t:"복권이 도착했어요. 점수 탭에서 긁어 보세요!",at:Date.now()})},"red"));
+    const step=(d)=>()=>set({real:Math.min(30,Math.max(0,p.real+d))});
+    k.push(h("details",{open:potOpen==null?!(p.fee||p.real):potOpen,ontoggle:e=>{potOpen=e.target.open}},h("summary",{style:"cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--mute)"},"참가비와 즉석복권 장수 정하기"),h("div",{class:"set"},h("span",{},"한 사람 참가비"),h("div",{class:"row"},[0,1000,3000,5000,10000].map(f=>h("button",{type:"button",class:"swatch"+(p.fee===f?" on":""),onclick:()=>set({fee:f})},f?won(f):"없음"))),h("span",{style:"margin-top:8px"},"준비한 진짜 즉석복권 (한 장 "+won(RPRICE)+")"),h("div",{class:"row"},h("button",{type:"button",class:"swatch","aria-label":"한 장 빼기",onclick:step(-1)},"−"),h("b",{style:"min-width:48px;text-align:center"},p.real+"장"),h("button",{type:"button",class:"swatch","aria-label":"한 장 더하기",onclick:step(1)},"+")))));
+    if(p.fee||p.real)k.push(btn("파티 끝, 정산하기",()=>{if(Date.now()-potArm>4000){potArm=Date.now();return toast("지금 점수로 확정돼요. 한 번 더 누르면 정산해요.")}potArm=0;set({done:split()});party()},"pine"));
+  }
+  if(can()&&p.done)k.push(btn("정산 취소하고 계속하기",()=>{const q={...p};delete q.done;put("stage","pot",q)},"lnk"));
+  k.push(h("p",{class:"mute",style:"font-size:13px;margin:12px 0 0"},"돈은 사이트에서 오가지 않아요. 얼마씩 나눌지 계산만 해 줘요. 가볍게 즐길 만큼만 걸어요."));
+  $("#pot").replaceChildren(...k.map(e=>{if(e.tagName==="BUTTON")e.style.cssText+=";width:100%;margin-top:8px";return e}));
+}
 
 // 입장, 사람 바꾸기
 function drawFaces(){$("#emoPick").replaceChildren(...FACES.map(e=>h("button",{class:"emo"+(e===face?" on":""),type:"button","aria-label":PNAME[e],onclick:()=>{face=e;drawFaces()}},h("img",{src:A("st/"+e+".webp"),alt:"",width:40,height:40,style:"object-fit:contain"}))))}
