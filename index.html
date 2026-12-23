@@ -275,6 +275,7 @@ button.opt:active{transform:translateY(2px);box-shadow:none}
 .shop button{appearance:none;border:0;border-bottom:1px solid #e0d3ba;background:none;width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:48px;padding:6px 0;font:17px/1.35 "Gowun Dodum",sans-serif;color:var(--ink);cursor:pointer}
 .shop button i{flex:none;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;display:grid;place-items:center}.shop button.on i{background:#1f5a3f;border-color:#1f5a3f}.shop button.on i::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}.shop button.on span{color:var(--mute);text-decoration:line-through}
 @media(min-width:900px){.tv .shop{grid-template-columns:1fr 1fr;width:min(1000px,100%)}}
+#view-score #rank.edit .rk{gap:6px;padding-left:8px;padding-right:8px}#view-score #rank.edit .rk button{min-width:44px;padding:0 9px;white-space:nowrap}#rank.edit .rk .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}#view-score #rank.edit .rk .s{min-width:30px}
 </style>
 <style>
 .hush{display:flex;gap:10px;align-items:center;text-align:left;background:#f6e4df;color:#6d1520;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.4}.hush img{width:30px;height:30px;object-fit:contain;flex:none}.tv .hush{font-size:21px;max-width:900px;margin:10px auto}
@@ -1695,7 +1696,7 @@ function drawBooth(){
 // 점수
 function drawScore(){
   const ps=P().sort((a,b)=>(b.score||0)-(a.score||0));
-  $("#rank").replaceChildren(...(ps.length?ps.map((p,i)=>h("div",{class:"rk"},h("span",{class:"rkn"},String(i+1)),av(p.id,34),h("span",{class:"n"},p.name),can()&&p.id!==me?h("button",{type:"button","aria-label":p.name+"에게 박수 1점",onclick:()=>give(p.id)},"박수"):null,scoreEdit&&h("button",{type:"button","aria-label":p.name+" 1점 빼기",onclick:()=>addScore(p.id,-1)},"−"),h("span",{class:"s"},String(p.score||0)),scoreEdit&&h("button",{type:"button","aria-label":p.name+" 1점 더하기",onclick:()=>addScore(p.id,1)},"+"))):[h("p",{class:"mute"},"아직 아무도 입장하지 않았어요.")]));
+  $("#rank").classList.toggle("edit",scoreEdit);$("#rank").replaceChildren(...(ps.length?ps.map((p,i)=>h("div",{class:"rk"},h("span",{class:"rkn"},String(i+1)),av(p.id,34),h("span",{class:"n"},p.name),can()&&!scoreEdit&&p.id!==me?h("button",{type:"button","aria-label":p.name+"에게 박수 1점",onclick:()=>give(p.id)},"박수"):null,scoreEdit&&h("button",{type:"button","aria-label":p.name+" 1점 빼기",onclick:()=>addScore(p.id,-1)},"−"),h("span",{class:"s"},String(p.score||0)),scoreEdit&&h("button",{type:"button","aria-label":p.name+" 1점 더하기",onclick:()=>addScore(p.id,1)},"+"),scoreEdit&&h("button",{type:"button","aria-label":p.name+" 명단에서 빼기",onclick:()=>kick(p.id)},"빼기"))):[h("p",{class:"mute"},"아직 아무도 입장하지 않았어요.")]));
   drawTaboo();drawPot();
   $("#resetBtn").textContent=resetArmed?"정말 다 지울까요? 한 번 더 누르면 지워져요":"새 파티로 초기화";$("#editBtn").textContent=scoreEdit?"점수 고치기 끝":"점수 직접 고치기";
 }
@@ -2003,6 +2004,9 @@ const SHOP=[["육회집",["육회 6인분 포장"]],
 ["복권 판매점",["즉석복권 1,000원짜리 (추천 9장)","긁을 동전"]]];
 const shopKey=(g,i)=>"shop_"+g+"_"+i,shopN=()=>{let a=0,b=0;SHOP.forEach((s,g)=>s[1].forEach((_,i)=>{b++;if(C.stage[shopKey(g,i)])a++}));return[a,b]};
 function shopList(){return h("div",{class:"shop"},SHOP.map(([t,L],g)=>h("div",{},h("h4",{},t),L.map((x,i)=>{const on=C.stage[shopKey(g,i)];return h("button",{type:"button",class:on?"on":"","aria-pressed":on?"true":"false",onclick:()=>{if(tv)return;on?del("stage",shopKey(g,i)):put("stage",shopKey(g,i),{at:Date.now()})}},h("i",{}),h("span",{},x))}))))}
+// 연습 때 만든 이름 빼기. 인원수로 나누는 판돈과 복권이 틀어지지 않게
+let kickArm="",kickAt=0;
+function kick(id){const n=nm(id);if(kickArm!==id||Date.now()-kickAt>5000){kickArm=id;kickAt=Date.now();return toast(n+josa(n).replace("이","을").replace("가","를")+" 명단에서 빼려면 한 번 더 누르세요. 점수도 같이 지워져요.")}kickArm="";del("players",id);if(C.about[id])del("about",id);toast(n+" 이름을 뺐어요")}
 
 // 입장, 사람 바꾸기
 function drawFaces(){$("#emoPick").replaceChildren(...FACES.map(e=>h("button",{class:"emo"+(e===face?" on":""),type:"button","aria-label":PNAME[e],onclick:()=>{face=e;drawFaces()}},h("img",{src:A("st/"+e+".webp"),alt:"",width:40,height:40,style:"object-fit:contain"}))))}
