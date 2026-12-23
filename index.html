@@ -102,7 +102,8 @@ main,header,nav,#status{position:relative;z-index:1}
 <section id="view-plan" hidden>
   <div class="mc" id="planMc"></div>
   <p class="mute" style="margin:0">할 일을 누르면 모니터에 준비물과 하는 법이 뜨고, 모든 폰이 그 순서로 넘어가요.</p>
-  <div id="plan" style="display:grid;gap:20px"></div>
+  <div id="planTop"></div>
+  <div id="planList" style="display:grid;gap:20px"></div>
 </section>
 
 <style>
@@ -268,6 +269,21 @@ button.opt:active{transform:translateY(2px);box-shadow:none}
 .rk:first-child{background:var(--gold)}
 .rk .n{flex:1;font:21px var(--disp)}.rk .s{font:26px var(--disp);color:var(--red);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
 .rk button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<style>
+.hush{display:flex;gap:10px;align-items:center;text-align:left;background:#f6e4df;color:#6d1520;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.4}.hush img{width:30px;height:30px;object-fit:contain;flex:none}.tv .hush{font-size:21px;max-width:900px;margin:10px auto}
+.shh{margin:0;padding:0;list-style:none;display:grid;gap:0}.shh li{padding:10px 0;border-bottom:1px solid #e0d3ba;font-size:15.5px}.shh li:last-child{border:0}.shh b{display:block;font:700 18px var(--disp);color:var(--red)}
+#planTop{display:grid;gap:16px;margin:4px 0 6px}@media(min-width:900px){#planTop{grid-template-columns:1fr 1fr;align-items:start}}
+#planTop h3,.mood h3{font:700 23px var(--disp);margin:0 0 6px}
+.abf{display:grid;gap:16px;margin:14px 0}.abf label{display:grid;gap:6px;font:700 17px var(--disp)}.abf label input{font:16px "Gowun Dodum",sans-serif}.abf h4{font:700 21px var(--disp);color:var(--red);margin:10px 0 -4px}
+.mood{text-align:left}.mood .m{border-bottom:1px solid #e0d3ba}.mood .m:last-child{border:0}.mood .m>button{appearance:none;border:0;background:none;width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 0;text-align:left;font:700 19px/1.3 var(--disp);color:var(--ink);cursor:pointer}.mood .m>button img{width:38px;height:38px;object-fit:contain;flex:none}.mood .m>button span{flex:1;word-break:keep-all}.mood .m>button i{font:14px "Gowun Dodum",sans-serif;color:var(--mute)}
+.mood .m.on>button{color:var(--red)}.rec{display:grid;gap:10px;padding:2px 0 16px}.rec button{appearance:none;text-align:left;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;font:16px/1.45 "Gowun Dodum",sans-serif;color:var(--ink);cursor:pointer;display:grid;gap:3px}.rec button b{font:700 20px var(--disp)}.rec button small{color:var(--mute);font-size:14px}.rec button:first-child{background:#fbf0d2;border-color:#b98f45}.rec button:first-child b{color:var(--red)}
+@media(min-width:900px){.tv .mood{columns:2;column-gap:40px}.tv .mood h3{column-span:all}.tv .mood .m{break-inside:avoid}}
+.env{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.env button{appearance:none;border:1.5px solid var(--ink);border-radius:10px;background:#fff;padding:16px 10px;display:grid;justify-items:center;gap:4px;font:700 20px var(--disp);color:var(--ink);cursor:pointer}.env button:last-child{background:#8e1b26;color:#fff7e6;border-color:#5a0d16}.env small{font:14px/1.35 "Gowun Dodum",sans-serif}.env img{width:54px;height:54px;object-fit:contain}
+.misn{background:#fbf3df;border:1px solid #cbab69;padding:18px 16px;margin:12px 0;font:700 23px/1.45 var(--disp);word-break:keep-all;text-align:center}
+.jr{border-top:1px solid #e0d3ba;margin-top:10px;padding-top:10px;font:16px/1.4 "Gowun Dodum",sans-serif;display:grid;gap:8px}
+body:has(#modal:not([hidden])) #toast{bottom:auto;top:calc(16px + env(safe-area-inset-top,0px))}
+#toast{pointer-events:none}
 </style>
 <style>
 /* 윤정이의 창가: 버건디 벽지, 솔빛 커튼, 눈 오는 밤하늘. 한마디가 별 하나가 된다 */
@@ -579,7 +595,7 @@ const QUIZ=[{q:"산타의 썰매를 끄는 순록은 루돌프까지 모두 몇 
 const CHOS=["루돌프","산타클로스","눈사람","징글벨","선물상자","크리스마스트리","굴뚝","썰매","케이크","군고구마","붕어빵","호두까기인형","핫초코","벽난로","눈싸움","손난로","목도리","크리스마스이브","고요한밤","양말","종소리","스케이트"];
 const LIAR=[["겨울 음식",["붕어빵","군고구마","호빵","어묵","핫초코","귤"]],["크리스마스",["산타","루돌프","트리","선물","캐럴","눈사람"]],["겨울 놀이",["스키","눈싸움","스케이트","썰매","보드게임","노래방"]],["연말 모임",["송년회","마니또","건배사","단체사진","막차","회비"]],["따뜻한 것",["전기장판","핫팩","목도리","온천","벽난로","패딩"]]];
 const MISSION=["캐럴 한 소절 진심으로 부르기","산타 성대모사로 올해 소감 말하기","오른쪽 사람 칭찬 세 가지 하기","루돌프 흉내 내며 한 바퀴 돌기","1분 동안 말끝마다 '호호호' 붙이기","올해 가장 민망했던 순간 고백하기","지목한 사람과 하트 포즈로 사진 찍기","다음 게임 끝날 때까지 존댓말만 쓰기","애교 3종 세트 보여주기","사진첩 맨 위 사진 공개하기","눈 감고 한 발로 10초 버티기","왼쪽 사람에게 새해 덕담 30초","가장 자신 있는 개인기 하나","모두에게 음료 따라주기","아이돌 엔딩 포즈 5초","올해의 나에게 진지하게 한마디","옆 사람과 캐럴 댄스 10초","지금 기분을 몸으로만 표현하기"];
-const GAMES=[["whose","","누가 달았게","장식의 한 줄 주인 맞히기"],["allin","","올인 퀴즈쇼","점수 걸고 맞히기"],["auction","","비밀 경매","몰래 점수 걸기, 겹치면 꽝"],["minor","","눈치 게임","적은 쪽이 이겨요"],["balance","","밸런스 게임","둘 중 하나, 폰으로 고르기"],["pick","","지목 게임","제일 그럴 것 같은 사람은?"],["anon","","익명 질문","내 표 수까지 맞히기"],["quiz","","크리스마스 퀴즈","맞히면 저절로 1점"],["chosung","","초성 퀴즈","먼저 외치는 사람이 임자"],["liar","","라이어 게임","한 명만 제시어를 몰라요"],["dance","","라이어 댄스","한 명만 다른 노래"],["bet","","조용한 내기","누워서 성공, 실패 걸기"],["ppu","","뿌 타이밍","가짜 신호에 속지 않기"],["shutter","","암전 셔터","번쩍할 때 안 찍히기"],["taste","","포커페이스 시음","이변의 컵 찾기"],["teams","","2:2:2 비밀 배달","팀과 주문 제약 뽑기"],["secret","","시크릿 지령","들키지 않고 해내기"],["mission","","미션 룰렛","걸리면 해야 해요"],["clause","","뒤집기 카드","판을 뒤집는 카드"],["topping","","히든 토핑","꼴찌가 1등에게"],["rest","","누워서 한 문제","움직이기 어려울 때"],["order","","순서 뽑기","선물 교환, 발표 순서"]];
+const GAMES=[["whose","","누가 달았게","장식의 한 줄 주인 맞히기"],["allin","","올인 퀴즈쇼","점수 걸고 맞히기"],["auction","","비밀 경매","몰래 점수 걸기, 겹치면 꽝"],["minor","","눈치 게임","적은 쪽이 이겨요"],["balance","","밸런스 게임","둘 중 하나, 폰으로 고르기"],["pick","","지목 게임","제일 그럴 것 같은 사람은?"],["anon","","익명 질문","내 표 수까지 맞히기"],["quiz","","크리스마스 퀴즈","맞히면 저절로 1점"],["chosung","","초성 퀴즈","먼저 외치는 사람이 임자"],["liar","","라이어 게임","한 명만 제시어를 몰라요"],["dance","","라이어 댄스","한 명만 다른 노래"],["bet","","조용한 내기","누워서 성공, 실패 걸기"],["ppu","","뿌 타이밍","가짜 신호에 속지 않기"],["shutter","","암전 셔터","번쩍할 때 안 찍히기"],["taste","","포커페이스 시음","이변의 컵 찾기"],["teams","","2:2:2 비밀 배달","팀과 주문 제약 뽑기"],["we","","우리 퀴즈","우리가 적은 말로 내요"],["secret","","시크릿 지령","들키지 않고 해내기"],["mission","","미션 룰렛","걸리면 해야 해요"],["clause","","뒤집기 카드","판을 뒤집는 카드"],["topping","","히든 토핑","꼴찌가 1등에게"],["rest","","누워서 한 문제","움직이기 어려울 때"],["order","","순서 뽑기","선물 교환, 발표 순서"]];
 const ORN=["vr","vb","vg","vn","tb","cb","gg","pl","br","bg","ht","st","sf","bl","cd","hl","cn","pc"];
 const LST=[["vr","빨강 벨벳"],["vg","초록 벨벳"],["tt","타탄 체크"],["cc","지팡이 사탕"],["fr","크림 퍼"],["gd","골드"]];
 const TREEQ=["산타가 내 올해를 감사한다면 가장 먼저 걸릴 일은?","루돌프 코가 빨간 진짜 이유는?","산타에게 보내는 항의 편지의 첫 줄은?","올해 받은 것 중 '마음만 받을게'였던 선물은?","굴뚝 없는 우리 집에 산타가 들어올 방법은?","크리스마스에 제일 받기 싫은 연락은?","트리 밑에 딱 하나만 놓을 수 있다면?","올해 착한 일 장부에 겨우 적을 수 있는 한 줄은?","산타가 실직하면 추천해 줄 직업은?","혼자 집에 남겨지면 제일 먼저 할 일은?","크리스마스의 나를 음식으로 치면?","스물여섯 크리스마스에 붙일 영화 제목은?","내년 크리스마스의 나에게 미리 사과할 일은?","오늘 이 방에서 일어날 것 같은 사건 하나는?","산타 썰매에 몰래 타면 내리고 싶은 곳은?","올해 내 통장이 받은 가장 큰 충격은?","케이크 마지막 조각을 차지하는 나만의 방법은?","오늘 찍힌 사진 중 지워 달라고 할 것 같은 건?","눈사람에게 내 물건 하나를 준다면?","올해를 환불할 수 있다면 사유란에 쓸 말은?","산타 면접에서 내 장점으로 말할 것은?","내 올해를 요약한 뉴스 헤드라인은?"];
@@ -593,7 +609,6 @@ const POSES=["첫 번째 컷, 다 같이 브이!","두 번째 컷, 루돌프 코
 const FR={vred:["빅토리안 테두리",84],vscrap:["옛 카드 스크랩",76],vgold:["금박 테두리",70],vlace:["종이 레이스",94],scrap:["스크랩북",72],gingham:["깅엄 리본",60],airmail:["에어메일",62],knit:["니트 스웨터",58],tartan:["타탄 체크",74],curtain:["벨벳 커튼",60],cord:["코듀로이 레이스",66],card:["빈티지 카드",54],booth:["흑백 부스",46],film:["필름",78],custom:["내 사진 배경",56]};
 const FX0={film:"warm",booth:"bw",tartan:"warm",curtain:"bw",cord:"sepia",card:"warm",custom:"warm",gingham:"warm",airmail:"fade",knit:"warm",scrap:"warm",vred:"warm",vgold:"sepia",vlace:"fade",vscrap:"fade"};
 const BLANK="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-const SECRET=["묻지 않았는데 누군가에게서 '고마워'라는 말을 듣기","다른 사람의 물건 위치를 들키지 않게 세 번 조금씩 옮겨 놓기","대화 중에 '벚꽃', '장마', '단풍' 중 하나를 자연스럽게 세 번 말하기","사진 찍힐 때마다 같은 손 모양을 몰래 반복하기","한 사람을 정해, 그 사람이 자리에서 일어날 때마다 질문 하나 건네기","배달이 오면 근거 없는 확신으로 다른 팀 메뉴를 추측해 흔들기","누군가 내 말을 그대로 따라 하게 만들기","세 사람에게서 각각 다른 주제로 칭찬 듣기","누군가의 컵을 들키지 않게 두 번 채워 주기","대화에 '사실은 말이야'로 시작하는 문장을 다섯 번 넣기","한 사람과 30초 이상 눈싸움 없이 눈 맞추고 대화하기","누군가 '진짜?'라고 되묻게 만드는 이야기 세 번 하기","모두가 웃을 때 혼자 세 번 무표정 유지하기","다른 사람이 먼저 건배를 제안하게 만들기","누군가에게 내 음식을 한 입 먹여 주기","한 사람의 말버릇을 찾아 조용히 두 번 따라 하기","두 사람이 서로 하이파이브하게 만들기","누군가 내 사진을 먼저 찍어 주겠다고 말하게 하기","창밖을 세 번 의미심장하게 바라보고 아무 말도 하지 않기","누군가에게 '오늘 좀 다르다'는 말을 듣기","케이크 첫 조각을 다른 사람이 나에게 건네게 하기","한 사람의 별명을 새로 지어 두 번 이상 불리게 하기"];
 const CLAUSE=["1등과 꼴찌의 점수를 맞바꿉니다.","모두 2점씩 가운데에 모으고, 지목 가위바위보 승자가 전부 가져갑니다.","방금 점수를 얻은 사람은 번 점수의 절반을 지목한 한 명에게 넘깁니다.","지난 한 시간 동안 가장 말이 적었던 사람에게 3점을 드립니다.","아무나 지목하세요. 5초 안에 그럴듯한 변명을 못 하면 3점을 잃습니다.","제비로 뽑힌 두 사람의 점수를 맞바꿉니다.","다음 게임의 점수는 모두 두 배입니다.","꼴찌가 한 명을 골라 2점을 받아 옵니다.","1등은 모두에게 1점씩 나눠 줍니다.","점수가 같은 사람이 있다면 둘 다 2점을 받습니다. 없다면 중간 순위 두 명이 받습니다.","가장 최근에 벌칙을 받은 사람에게 위로금 2점을 드립니다.","왼쪽 사람과 가위바위보를 합니다. 진 사람이 이긴 사람에게 2점을 줍니다.","지금 가장 편하게 누워 있는 사람은 1점을 냅니다.","오늘 사진을 가장 많이 찍어 준 사람에게 3점을 드립니다."];
 const TOPPING=["크림치즈","말차 가루","얼그레이 가루","바질 잎","방울토마토","솔티드 크래커","다크초콜릿 한 조각","무화과잼","젤리 하나","슬라이스 치즈","견과류","꿀 한 방울","김 가루","레몬 제스트","와사비 아주 조금","땅콩버터 조금","후추 듬뿍","팝콘 한 알"];
 const DANCE=[["신나는 K팝 댄스곡","느린 재즈"],["빠른 EDM","클래식 왈츠"],["경쾌한 디스코","진지한 발라드"],["힙합","동요 곰 세 마리"],["업템포 팝","느릿한 트로트"],["록 페스티벌 곡","자장가"],["라틴 댄스곡","국악 연주곡"],["아이돌 타이틀곡","오페라 아리아"],["펑키한 시티팝","명상 음악"],["신나는 캐럴","슬픈 영화 음악"],["레게톤","행진곡"]];
@@ -617,14 +632,16 @@ const SCENES=[
 {t:"진실과 거짓의 선물 교환",who:"점수 높은 사람부터 고르거나 빼앗기",mc:"각자 선물을 사실 하나, 거짓 하나를 섞어 한 줄로 소개해 주세요. 점수 높은 순서대로 새 선물을 열거나 남의 선물을 빼앗아요. 한 선물은 두 번까지만 빼앗을 수 있어요.",rank:1},
 {t:"오늘의 마무리",who:"22시. 수고했어요",mc:"오늘 하루를 정리할 시간이에요. 기록지를 뽑아서 단톡방에 남겨 두세요.",rank:1,next:["sheet","오늘의 기록지 보기"]},
 {t:"{f}에게 한마디",who:"{f}의 창가",mc:"{f}의 하늘에 별을 띄울 시간이에요. 한마디가 별 하나가 돼요. {f}도 자기 링크로 들어와 읽고 답장할 수 있어요.",tab:"yunjung",tabL:"한마디 남기러 가기"},
-{t:"하루 종일 금지어",who:"지금부터 밤까지, 다른 게임을 하는 동안에도 계속",mc:"하루 종일 하는 게임을 시작합니다. 각자 금지어를 하나씩 받는데, 내 금지어만 나에게 안 보여요. 서로 말하게 유도해 보세요.",tab:"score",tabL:"점수 탭에서 금지어 나눠주기"}];
+{t:"하루 종일 금지어",who:"지금부터 밤까지, 다른 게임을 하는 동안에도 계속",mc:"하루 종일 하는 게임을 시작합니다. 각자 금지어를 하나씩 받는데, 내 금지어만 나에게 안 보여요. 서로 말하게 유도해 보세요.",tab:"score",tabL:"점수 탭에서 금지어 나눠주기"},
+{t:"나를 적는 칸",who:"각자 폰에서, 옆 사람 몰래",mc:"나에 대한 것과 2027년 다짐을 적어 주세요. 저녁에 이 말들이 그대로 퀴즈가 됩니다. 뭐라고 적었는지는 절대 말하지 마세요.",tab:"plan",tabL:"적으러 가기"},
+{t:"2027 다짐판",who:"내년 크리스마스에 다시 확인하기",mc:"모두의 2027년 다짐을 공개할 시간이에요. 한 명씩 읽고, 지킬 수 있을지 솔직하게 말해 주세요.",next:["vow","다짐판 열기"]}];
 const PLAN=[
 {h:"오전",t:"10:30부터",a:0,items:[["scene:0","","장보기와 육회 포장","10:30 윤기, 효정, 혜민"],["scene:1","","케이크 픽업","11:00 승은, 도예, 다연"]]},
-{h:"점심",t:"12:30",a:12.4,items:[["scene:2","","점심 식사","육회와 배달"],["scene:11","","하루 종일 금지어","밤까지 계속"],["game:secret","","시크릿 지령","식사 시작할 때"]]},
+{h:"점심",t:"12:30",a:12.4,items:[["scene:2","","점심 식사","육회와 배달"],["scene:11","","하루 종일 금지어","밤까지 계속"],["scene:12","","나를 적는 칸","저녁 퀴즈에 쓰여요"],["game:secret","","시크릿 지령","식사 시작할 때"]]},
 {h:"낮",t:"느긋하게",a:13.5,items:[["game:rest","","누워서 한 문제","움직이기 어려울 때"],["scene:3","","트리 꾸미기","장식과 쪽지"],["scene:4","","한정선 재료 고르기","점수 순서로 먼저 고르기"],["game:topping","","히든 토핑","꼴찌가 1등에게"],["game:balance","","밸런스 게임","몸풀기"],["game:minor","","눈치 게임","적은 쪽이 이겨요"],["scene:10","","{f}에게 한마디","창가에 별 띄우기"]]},
 {h:"오후",t:"슬슬 움직이기",a:15,items:[["game:dance","","라이어 댄스","릴스 찍으면서"],["game:teams","","2:2:2 비밀 배달","팀과 주문 제약"],["game:bet","","조용한 내기","배달 기다리며"],["game:ppu","","뿌 타이밍","빨대 준비"],["game:taste","","포커페이스 시음","컵 여섯 개"],["game:pick","","지목 게임",""],["game:quiz","","크리스마스 퀴즈",""],["game:chosung","","초성 퀴즈",""],["game:liar","","라이어 게임",""],["game:allin","","올인 퀴즈쇼","점수 걸고 맞히기"]]},
-{h:"저녁",t:"배달 오면",a:18,items:[["scene:5","","배달 봉투 추리전","열지 않고 고르기"],["game:whose","","누가 달았게","트리의 한 줄 주인 맞히기"],["scene:6","","케이크 타임",""],["game:anon","","익명 질문","표 수 맞히기"],["scene:7","","크리스마스 네 컷","앨범에 걸기"]]},
-{h:"밤",t:"22:00까지",a:20,items:[["game:shutter","","암전 셔터","불 끄고"],["game:clause","","뒤집기 카드","점수 뒤집기"],["game:auction","","비밀 경매","점수를 걸어요"],["game:allin","","올인 퀴즈쇼","역전 기회"],["game:mission","","미션 룰렛",""],["scene:8","","선물 교환","진실과 거짓"],["settle","","지령 결과 확인","들켰나요"],["scene:9","","마무리와 기록지","22:00"]]}];
+{h:"저녁",t:"배달 오면",a:18,items:[["scene:5","","배달 봉투 추리전","열지 않고 고르기"],["game:whose","","누가 달았게","트리의 한 줄 주인 맞히기"],["game:we","","우리 퀴즈","비밀과 2027 다짐"],["scene:6","","케이크 타임",""],["game:anon","","익명 질문","표 수 맞히기"],["scene:7","","크리스마스 네 컷","앨범에 걸기"]]},
+{h:"밤",t:"22:00까지",a:20,items:[["game:shutter","","암전 셔터","불 끄고"],["game:clause","","뒤집기 카드","점수 뒤집기"],["game:auction","","비밀 경매","점수를 걸어요"],["game:allin","","올인 퀴즈쇼","역전 기회"],["game:mission","","미션 룰렛",""],["scene:8","","선물 교환","진실과 거짓"],["settle","","지령 결과 확인","들켰나요"],["scene:13","","2027 다짐판","다 같이 열어 보기"],["scene:9","","마무리와 기록지","22:00"]]}];
 const fr=()=>"윤정이",F=t=>String(t).split("{f}").join(fr());
 let feedAt=0;
 let whoSig=null,treeRef=null,notesRef=null,thumbs={},fthumbs={},thumbGen=0;
@@ -647,15 +664,15 @@ const CHO="ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
 const cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join("");
 function h(tag,props,...kids){const e=document.createElement(tag);for(const k in props||{}){const v=props[k];if(k==="class")e.className=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(k==="style")e.style.cssText=v;else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v)}for(const c of kids.flat(3))if(c!=null&&c!==false)e.append(c.nodeType?c:String(c));return e}
 let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>e.hidden=true,2600)}
-function modal(...kids){$("#compose").hidden=true;$("#picker").hidden=true;$("#modalBody").hidden=false;$("#modalBody").replaceChildren(...kids.flat());$("#modal").hidden=false}
+function modal(...kids){$("#compose").hidden=true;$("#picker").hidden=true;$("#modalBody").hidden=false;$("#modalBody").replaceChildren(...kids.flat().filter(Boolean));$("#modal").hidden=false}
 function closeModal(){$("#modal").hidden=true}
 // 종소리와 색종이
 let actx;function chime(notes){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();(notes||[784,988,1175,1568]).forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*.11;o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+.75)})}catch(e){}}
 function party(){chime();try{if(window.confetti&&!matchMedia("(prefers-reduced-motion:reduce)").matches)confetti({particleCount:130,spread:90,origin:{y:.75},colors:["#e4423f","#1e7a57","#ffc93c","#ffffff","#ffd3d6"]})}catch(e){}}
 
 // ---------- 저장소 (실시간 공유, 안 되면 이 기기만) ----------
-const COLS=["players","tree","notes","votes","stage","photos","friend","tix"];
-const C={players:{},tree:{},notes:{},votes:{},stage:{},photos:{},friend:{},tix:{}};
+const COLS=["players","tree","notes","votes","stage","photos","friend","tix","about"];
+const C={players:{},tree:{},notes:{},votes:{},stage:{},photos:{},friend:{},tix:{},about:{}};
 let db=null,fbBase="",mode="wait",loaded=false,queue=[],chains={},dl=null,assets=null,tts=null;
 const FB_OK=/^https:\/\/[a-z0-9-]+\.(firebaseio\.com|[a-z0-9-]+\.firebasedatabase\.app)$/;
 let me=LS.get("xmas.me"),tv=false,voice=false,kind="to",toId=null,peekN=null,spinUntil=0,spunN=null,resetArmed=false,face=FACES[0],orn=ORN[0];
@@ -711,7 +728,7 @@ function draw(){
   const nb=$("#nowBar");nb.hidden=!(!tv&&can()&&tab!=="games"&&sg.game&&sg.at&&sg.at!==seenAt&&$("#modal").hidden);
   if(!nb.hidden)nb.textContent="지금 "+gameTitle(sg)+" 하는 중. 눌러서 같이 하기";
   const fd=C.stage.feed;if(fd&&fd.at!==feedAt){feedAt=fd.at;if(Date.now()-fd.at<15000)toast(fd.t)}
-  ({plan:drawPlan,tree:drawTree,games:drawStage,booth:drawBooth,yunjung:drawYj,score:drawScore})[tab]();showEd();drawCompose();
+  ({plan:drawPlan,tree:drawTree,games:drawStage,booth:drawBooth,yunjung:drawYj,score:drawScore})[tab]();showEd();drawCompose();susCheck();shhOnce();
 }
 $("#nowBar").onclick=()=>{location.hash="#games"};
 const stageKey=s=>s.game==="intro"?s.a:s.game==="scene"?"scene:"+s.sc:s.game==="secret"&&s.phase==="r"?"settle":s.game?"game:"+s.game:"";
@@ -725,16 +742,16 @@ const GUIDE={
 "scene:0":{need:"장바구니, 결제할 카드",steps:["장보기 팀은 마트에서 재료와 음료, 빨대, 종이컵 여섯 개를 삽니다.","육회를 포장해 옵니다.","다 사면 단톡방에 영수증 사진을 올려 주세요."]},
 "scene:1":{need:"케이크 예약 정보",steps:["픽업 팀은 케이크를 찾아옵니다.","나머지는 12시 30분까지 도착합니다.","도착하면 폰으로 이 사이트에 들어와 자기 이름을 눌러 입장하세요."]},
 "scene:2":{need:"육회, 배달 음식",steps:["음식을 차리고 자리에 앉습니다.","건배하고 식사를 시작합니다.","먹기 시작하면 아래 버튼으로 시크릿 지령을 받습니다."]},
-"scene:3":{need:"각자 폰",steps:["폰 아래 메뉴에서 트리를 누릅니다.","장식을 고르고 트리를 눌러 답니다.","쪽지 걸기를 눌러, 뽑힌 한 명에게 또는 익명으로 모두에게 쪽지를 씁니다.","남의 장식을 떼면 1점을 내고 모두에게 알림이 갑니다."]},
+"scene:3":{need:"각자 폰",steps:["폰 아래 메뉴에서 트리를 누릅니다.","장식을 고르고 트리를 눌러 답니다.","쪽지 걸기를 눌러, 뽑힌 한 명에게 또는 익명으로 모두에게 쪽지를 씁니다.","저녁에 장식 주인 맞히기를 하니, 뭘 달았는지 말하지 않습니다.","남의 장식을 떼면 1점을 내고 모두에게 알림이 갑니다."]},
 "scene:4":{need:"한정선 재료, 접시",steps:["화면의 점수 순서대로 한 명씩 기본 재료를 하나 고릅니다.","모두 고르면 각자 한 점을 만듭니다.","아래 버튼으로 히든 토핑을 뽑아, 꼴찌가 1등의 한 점에 올립니다.","가장 그럴듯한 한 점과 가장 의외인 조합을 손가락으로 뽑습니다."]},
 "scene:5":{need:"도착한 배달 봉투 세 개",steps:["봉투는 열지 않고 가운데에 모읍니다.","팀마다 30초씩 자기 봉투를 설명합니다. 거짓말해도 됩니다.","무게와 향만 확인하고, 점수 높은 팀부터 먹을 봉투를 고릅니다.","다 고르면 열어 보고, 팀 화면에서 제약을 공개합니다."],pts:"가장 탐난 봉투의 팀에게 점수 탭에서 2점씩"},
 "scene:6":{need:"케이크, 초, 접시",steps:["초를 켜고 사진부터 찍습니다.","케이크를 나눕니다.","먹으면서 아래 버튼으로 익명 질문을 시작합니다."]},
 "scene:7":{need:"각자 폰",steps:["폰 아래 메뉴에서 네 컷을 누릅니다.","영상 버튼을 누르고 8초쯤 찍으며 2초마다 포즈를 바꿉니다.","프레임을 고르고 파티 앨범에 걸기를 누릅니다.","걸린 사진은 이 화면에 뜹니다."]},
-"scene:8":{need:"각자 준비한 선물",steps:["한 명씩 자기 선물을 사실 하나, 거짓 하나를 섞어 한 줄로 소개합니다.","화면의 점수 순서대로 새 선물을 열거나 남이 연 선물을 빼앗습니다.","빼앗긴 사람은 새 선물을 열거나 다른 선물을 빼앗습니다.","한 선물은 두 번까지만 빼앗을 수 있습니다."]},
+"scene:8":{need:"각자 준비한 선물",steps:["그 전까지 뭘 샀는지 말하지 않습니다. 한 명씩 사실 하나, 거짓 하나를 섞어 한 줄로 소개합니다.","화면의 점수 순서대로 새 선물을 열거나 남이 연 선물을 빼앗습니다.","빼앗긴 사람은 새 선물을 열거나 다른 선물을 빼앗습니다.","한 선물은 두 번까지만 빼앗을 수 있습니다."]},
 "scene:9":{need:"없음",steps:["아래 버튼으로 오늘의 기록지를 엽니다.","글로 복사해서 단톡방에 올립니다.","다 같이 정리하고 마무리합니다."]},
 "scene:10":{need:"각자 폰",steps:["폰 아래 메뉴에서 윤정이를 누릅니다.","별 하나 띄우기를 눌러 {f}에게 한마디를 적습니다.","전용 링크 보내기를 눌러 {f}를 창가로 부릅니다. 카드 한 장으로 저장해 보내도 됩니다."]},
 "scene:11":{need:"각자 폰",steps:["한 명이 폰의 점수 탭에서 금지어 나눠주기를 누릅니다.","각자 점수 탭에서 다른 사람들의 금지어를 확인합니다. 내 것만 안 보입니다.","누가 자기 금지어를 말하면, 들은 사람이 그 사람 옆의 걸렸다를 누릅니다.","걸린 사람은 새 금지어를 받습니다. 밤까지 계속합니다."],pts:"걸린 사람 −1, 먼저 누른 사람 +1. 박수는 점수 탭에서 하루 다섯 번까지 1점씩 줄 수 있어요"},
-"settle":{need:"없음",steps:["한 명씩 자기 지령을 읽습니다.","해냈는지, 중간에 들켰는지 다 같이 정합니다.","화면에서 그 사람의 버튼을 누릅니다."],pts:"해냈다 +3, 들켰다 −2"},
+"settle":{need:"없음",steps:["한 명씩 자기 지령을 읽습니다.","해냈는지, 중간에 들켰는지 다 같이 정합니다.","화면에서 해냈다나 못 했다를 누릅니다."],pts:"순한 맛 +2, 매운맛 +4. 들킨 건 이미 −2가 됐어요"},
 "game:balance":{need:"각자 폰",steps:["화면에 두 가지 선택지가 나옵니다.","각자 폰에서 하나를 고릅니다.","모두 고르면 결과 공개를 누릅니다.","적게 나온 쪽이 이유를 설명합니다."],pts:"없음. 몸풀기예요"},
 "game:minor":{need:"각자 폰",steps:["화면에 두 가지 선택지가 나옵니다.","남들이 덜 고를 것 같은 쪽을 폰에서 고릅니다.","모두 고르면 결과 공개를 누릅니다."],pts:"적게 고른 쪽 +2. 동률이나 한쪽 몰표면 0"},
 "game:pick":{need:"각자 폰",steps:["화면의 질문에 가장 어울리는 한 명을 폰에서 고릅니다.","모두 고르면 결과 공개를 누릅니다.","누가 누구를 골랐는지 함께 공개됩니다.","가장 많이 뽑힌 사람이 소감을 말합니다."],pts:"없음"},
@@ -749,7 +766,10 @@ const GUIDE={
 "game:ppu":{need:"음료가 든 컵과 빨대 여섯 개, 모니터 소리",steps:["컵에 빨대를 꽂고 손은 무릎 위에 둡니다.","신호 시작을 누르면 가짜 신호가 몇 번 지나갑니다.","진짜 뿌가 나오면 가장 먼저 빨대를 뭅니다.","가짜에 손댄 사람과 가장 빨랐던 사람을 화면에서 누릅니다."],pts:"가짜에 손대면 −1, 가장 빠르면 +1"},
 "game:taste":{need:"종이컵 여섯 개에 번호, 음료, 레몬즙이나 홍초나 소금",steps:["준비 담당 한 명을 정합니다.","이변의 컵 정하기를 누르고, 준비 담당만 자기 폰에서 번호를 확인해 몰래 만듭니다.","컵을 하나씩 나눠 들고 동시에 마십니다.","누가 당첨인지 손가락으로 지목한 뒤 정체 공개를 누릅니다."],pts:"가장 태연했던 사람 +1"},
 "game:teams":{need:"각자 폰, 배달 앱",steps:["팀 뽑기를 누르면 두 명씩 세 팀이 됩니다.","각자 폰에서 우리 팀의 비밀 제약을 확인합니다.","팀끼리 흩어져 제약에 맞게 몰래 주문합니다.","배달이 오면 봉투 추리전에서 이어집니다."]},
-"game:secret":{need:"각자 폰",steps:["지령 나눠주기를 누릅니다.","각자 폰에서 내 지령을 몰래 확인합니다.","밤 결과 확인 때까지 들키지 않고 해냅니다.","지령은 오른쪽 위 이름 버튼에서 다시 볼 수 있습니다."],pts:"밤 결과 확인에서 해냈다 +3, 들켰다 −2"},
+"game:secret":{need:"각자 폰",steps:["지령 나눠주기를 누릅니다.","각자 폰에서 순한 맛이나 매운맛 봉투를 고릅니다.","들키지 않게 해냅니다. 끝내면 다음 지령을 또 받을 수 있습니다.","수상한 사람은 지령 화면에서 신고합니다. 맞으면 상대가 들킨 것입니다."],pts:"순한 맛 +2, 매운맛 +4, 들키면 −2. 신고가 맞으면 +1, 틀리면 −1"},
+"game:we":{need:"각자 폰, 미리 적은 나를 적는 칸",steps:["화면에 누군가 적은 말이 나옵니다.","누가 썼는지, 또는 그 사람의 답이 무엇인지 폰에서 고릅니다. 쓴 사람은 모르는 척합니다.","모두 고르면 정답 공개를 누릅니다.","주인공이 30초 동안 자세히 설명합니다."],pts:"맞히면 +1. 아무도 못 맞히면 쓴 사람이 +2"},
+"scene:12":{need:"각자 폰",steps:["폰 아래 메뉴에서 진행표를 누르고, 맨 위의 적으러 가기를 누릅니다.","나에 대한 것과 2027년 다짐을 적습니다. 다 안 채워도 됩니다.","저녁 퀴즈에 나오니 뭐라고 적었는지 말하지 않습니다."]},
+"scene:13":{need:"없음",steps:["아래 다짐판 열기를 두 번 누릅니다.","한 명씩 자기 다짐을 읽습니다.","글로 복사해서 단톡방에 남깁니다."]},
 "game:mission":{need:"없음",steps:["룰렛 돌리기를 누릅니다.","뽑힌 사람이 화면의 미션을 바로 합니다.","잘했으면 이름을 눌러 점수를 줍니다."],pts:"잘하면 +1"},
 "game:clause":{need:"없음",steps:["카드 뽑기를 누릅니다.","화면에 나온 카드를 다 같이 소리 내어 읽습니다.","점수 탭에서 +, −로 적힌 대로 점수를 고칩니다."]},
 "game:topping":{need:"토핑 재료",steps:["토핑 뽑기를 누릅니다.","꼴찌가 뽑힌 토핑을 1등의 한 점에 올립니다.","1등이 먹고 감상을 말합니다."]},
@@ -762,7 +782,7 @@ function planItem(a){for(const b of PLAN)for(const it of b.items)if(it[0]===a)re
 function curBlock(){const d=new Date(),hr=d.getHours()+d.getMinutes()/60;let c=0;PLAN.forEach((b,i)=>{if(hr>=b.a)c=i});return c}
 function nextItem(){const done=C.stage.done||{},cb=curBlock();for(let i=cb;i<PLAN.length;i++)for(const it of PLAN[i].items)if(!done[it[0]]&&it[0]!=="sheet")return it;return null}
 function run(a){
-  if(a==="sheet")return sheet();
+  if(a==="sheet")return sheet();if(a==="vow")return vowBoard();
   put("stage","done",{...(C.stage.done||{}),[a]:Date.now()});
   if(a==="settle")setStage({game:"secret",phase:"r",n:uid()});
   else if(a.startsWith("scene:")){clearVotes();setStage({game:"scene",sc:+a.slice(6),phase:"q",n:uid()})}
@@ -770,13 +790,14 @@ function run(a){
   if(!tv)location.hash="#games";
 }
 function drawPlan(){
+  drawPlanTop();
   const key=stageKey(S()),d=new Date(),hr=d.getHours()+d.getMinutes()/60;let cur=0;PLAN.forEach((b,i)=>{if(hr>=b.a)cur=i});
   const sig=planOpen+"|"+key+"|"+cur+"|"+Math.floor(Date.now()/30000)+"|"+P().length+fr()+Object.keys(C.stage.done||{}).length;if(sig===planSig)return;const dn=C.stage.done||{};planSig=sig;
   $("#planMc").replaceChildren(h("span",{class:"f"},h("img",{src:A("st/d06.webp"),alt:"",width:58,height:58,style:"object-fit:contain"})),h("p",{},quip()));
   const openI=planOpen==null?cur:planOpen;
-  $("#plan").replaceChildren(...PLAN.map((b,i)=>h("div",{class:"blk"+(i===cur?" now":"")},h("button",{class:"blkh",type:"button","aria-expanded":i===openI?"true":"false",onclick:()=>{planOpen=openI===i?-1:i;render()}},h("img",{src:PURL[BLK[i]],alt:"",width:36,height:36,style:"object-fit:contain;align-self:center"}),b.h,h("small",{},i===cur?"지금 "+b.t:b.t),h("span",{class:"more"},i===openI?"접기":b.items.length+"가지 보기")),i===openI&&h("div",{class:"acts"},b.items.map(([a,e,t,dd])=>h("button",{class:"act"+(a===key?" live":""),type:"button",onclick:()=>run(a)},h("span",{class:"e"},ico(a,e,46)),h("span",{class:"t"},F(t)),h("span",{class:"d"},a===key?"지금 화면에 떠 있어요":dn[a]?"✓ 했어요":dd||"")))))));
+  $("#planList").replaceChildren(...PLAN.map((b,i)=>h("div",{class:"blk"+(i===cur?" now":"")},h("button",{class:"blkh",type:"button","aria-expanded":i===openI?"true":"false",onclick:()=>{planOpen=openI===i?-1:i;render()}},h("img",{src:PURL[BLK[i]],alt:"",width:36,height:36,style:"object-fit:contain;align-self:center"}),b.h,h("small",{},i===cur?"지금 "+b.t:b.t),h("span",{class:"more"},i===openI?"접기":b.items.length+"가지 보기")),i===openI&&h("div",{class:"acts"},b.items.map(([a,e,t,dd])=>h("button",{class:"act"+(a===key?" live":""),type:"button",onclick:()=>run(a)},h("span",{class:"e"},ico(a,e,46)),h("span",{class:"t"},F(t)),h("span",{class:"d"},a===key?"지금 화면에 떠 있어요":dn[a]?"✓ 했어요":dd||"")))))));
 }
-function dealTaboo(){if(!need())return;const ws=shuffle(TABOO),w={};P().forEach((p,i)=>w[p.id]=ws[i%ws.length]);put("stage","taboo",{w,c:(C.stage.taboo&&C.stage.taboo.c)||{},at:Date.now()});put("stage","feed",{t:"금지어를 나눠줬어요. 점수 탭에서 남의 금지어를 확인하세요.",at:Date.now()})}
+function dealTaboo(){if(!need())return;const ws=shuffle(TABOO),w={};P().forEach((p,i)=>w[p.id]=ws[i%ws.length]);put("stage","taboo",{w,c:(C.stage.taboo&&C.stage.taboo.c)||{},at:Date.now()});put("stage","feed",{t:"금지어를 나눠줬어요. 점수 탭에서 확인하고, 본인에게는 말하지 마세요!",at:Date.now()})}
 function caught(pid){
   const tb=C.stage.taboo;if(!need()||!tb||!tb.w||!C.players[pid])return;
   const used=Object.values(tb.w),old=tb.w[pid],nw=rnd(TABOO.filter(x=>!used.includes(x)))||rnd(TABOO),c=tb.c||{};
@@ -794,7 +815,7 @@ function drawTaboo(){
   else{
     if(hide)k.push(h("p",{class:"mute",style:"margin:0"},"금지어는 각자 폰에서만 보여요. 여기에는 걸린 횟수만 나와요."));
     for(const p of ps){const w=tb.w[p.id],c=(tb.c||{})[p.id]||0,mine=p.id===me;k.push(h("div",{class:"rk"},h("span",{class:"n",style:"flex:none;min-width:64px"},p.name),h("span",{style:"flex:1;font:700 21px var(--hand)"},hide?"":mine?"나만 몰라요":w||"아직 없음"),h("span",{class:"mute"},c?c+"번":""),!hide&&!mine&&w?h("button",{type:"button",style:"width:auto;padding:0 12px;font:16px var(--disp)",onclick:()=>caught(p.id)},"걸렸다"):null))}
-    if(can())k.push(btn("금지어 새로 나눠주기",dealTaboo,"ghost"));
+    if(!hide)k.push(hush("본인만 자기 금지어를 몰라요. 알려 주거나 눈치 주지 마세요."));if(can())k.push(btn("금지어 새로 나눠주기",dealTaboo,"ghost"));
   }
   $("#taboo").replaceChildren(...k);
 }
@@ -805,7 +826,6 @@ function sheet(){
   modal(h("pre",{style:"font:17px/1.7 'Gowun Batang',serif;white-space:pre-wrap;margin:0 0 12px"},L),btn("글로 복사하기",()=>navigator.clipboard.writeText(L).then(()=>toast("복사했어요")).catch(()=>toast("복사가 막혀 있어요. 글을 길게 눌러 복사해 주세요.")),""));
 }
 $("#sheetBtn").onclick=sheet;$("#editBtn").onclick=()=>{scoreEdit=!scoreEdit;render()};
-function showMission(){const sec=C.stage.secret;if(!can()||!sec||!sec.mis||sec.mis[me]==null)return toast("아직 받은 지령이 없어요.");modal(bigSt("a08",90),h("div",{class:"note"},SECRET[sec.mis[me]],h("small",{},"들키지 않고 해내면 3점. 닫으면 바로 가려져요.")))}
 
 // 트리
 const NS="http://www.w3.org/2000/svg";
@@ -858,7 +878,7 @@ function askOrn(e,x,y){
   let Q=genQ(),q=Q.save;const qEl=h("p",{style:"font:22px/1.35 var(--disp);margin:10px 0"},Q.show),inp=h("input",{type:"text",id:"ornAns",maxlength:40,autocomplete:"off","aria-label":"한 줄 답",placeholder:"한 줄로 답해 주세요"});
   const go=()=>{const a=inp.value.trim();if(!a)return toast("한 줄을 적어야 달 수 있어요.");if(Object.keys(C.tree).length>=400)return toast("트리가 꽉 찼어요!");put("tree",uid(),{e,x,y,by:me,q,a:a.slice(0,40),at:Date.now()});closeModal();chime([1319,1760])};
   inp.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();go()}});
-  modal(h("div",{style:"display:grid;place-items:center"},ornPic(e,84)),qEl,inp,h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn red",type:"button",style:"flex:1",onclick:go},"답하고 달기"),h("button",{class:"btn ghost",type:"button",onclick:()=>{Q=genQ(q);q=Q.save;qEl.textContent=Q.show}},"다른 질문")));
+  modal(h("div",{style:"display:grid;place-items:center"},ornPic(e,84)),qEl,inp,hush("저녁에 누가 단 장식인지 맞혀요. 뭘 달고 뭐라고 적었는지 말하지 마세요."),h("div",{class:"row",style:"margin-top:12px"},h("button",{class:"btn red",type:"button",style:"flex:1",onclick:go},"답하고 달기"),h("button",{class:"btn ghost",type:"button",onclick:()=>{Q=genQ(q);q=Q.save;qEl.textContent=Q.show}},"다른 질문")));
   inp.focus();
 }
 function drawTree(){
@@ -957,12 +977,14 @@ function startGame(g){
   if(g==="liar"||g==="dance")Object.assign(s,liarSetup(g));
   if(g==="bet")s.ch=rnd(ps).id;
   if(g==="whose"){const pool=Object.entries(C.tree).filter(o=>o[1].a&&C.players[o[1].by]);if(!pool.length)return toast("먼저 트리에 한 줄 적힌 장식을 달아 주세요.");const o=rnd(pool)[1];Object.assign(s,{oe:o.e,oq:o.q||"",oa:o.a,oby:o.by})}
+  if(g==="we"){const w=weMake();if(!w)return toast("먼저 진행표 맨 위에서 나를 적는 칸을 채워 주세요.");Object.assign(s,w)}
   if(ROUL[g]||["order","ppu","shutter","taste","secret","teams"].includes(g))s.phase="idle";
   setStage(s);
 }
-function nextRound(){clearVotes();const o=S(),s={game:o.game,i:o.i+1,ord:o.ord,phase:"q",n:uid()};if(s.game==="liar"||s.game==="dance")Object.assign(s,liarSetup(s.game));if(s.game==="bet")s.ch=rnd(P()).id;if(s.game==="whose"){const pool=Object.entries(C.tree).filter(x=>x[1].a&&C.players[x[1].by]&&x[1].a!==o.oa);if(!pool.length)return toast("남은 장식이 없어요.");const t=rnd(pool)[1];Object.assign(s,{oe:t.e,oq:t.q||"",oa:t.a,oby:t.by})}setStage(s)}
+function nextRound(){clearVotes();const o=S(),s={game:o.game,i:o.i+1,ord:o.ord,phase:"q",n:uid()};if(s.game==="liar"||s.game==="dance")Object.assign(s,liarSetup(s.game));if(s.game==="bet")s.ch=rnd(P()).id;if(s.game==="we"){const w=weMake(o.used);if(!w)return toast("준비된 문제를 다 풀었어요!");Object.assign(s,w)}if(s.game==="whose"){const pool=Object.entries(C.tree).filter(x=>x[1].a&&C.players[x[1].by]&&x[1].a!==o.oa);if(!pool.length)return toast("남은 장식이 없어요.");const t=rnd(pool)[1];Object.assign(s,{oe:t.e,oq:t.q||"",oa:t.a,oby:t.by})}setStage(s)}
 function reveal(){
   const s=S();if(s.phase!=="q")return;
+  if(s.game==="we")weScore(s);
   if(s.game==="quiz"){const q=QUIZ[s.ord[s.i%s.ord.length]];for(const v of votes())if(v.v===q.c&&C.players[v.pid])addScore(v.pid,1)}
   if(s.game==="whose"){for(const v of votes())if(v.v===s.oby&&v.pid!==s.oby&&C.players[v.pid])addScore(v.pid,1)}
   if(s.game==="minor"){const vs=votes(),a=vs.filter(v=>v.v==="A"),b=vs.filter(v=>v.v==="B");if(a.length&&b.length&&a.length!==b.length)for(const v of(a.length<b.length?a:b))addScore(v.pid,2)}
@@ -1005,7 +1027,7 @@ function drawStage(){
     k.push(mc(nx?"지금은 "+bl.h+" 시간이에요. 다음 순서는 "+F(nx[2])+"입니다. 아래 버튼을 누르면 준비물과 하는 법부터 화면에 띄워 드려요. 그대로 읽고 따라 하면 돼요.":"오늘 순서를 모두 마쳤어요. 더 하고 싶은 게임을 아래에서 골라 주세요."));
     if(nx)k.push(h("div",{class:"card nextc"},h("span",{class:"when"},clock+", "+bl.h+" 순서"),ico(nx[0],null,96),h("span",{class:"t"},(ICON[nx[0]]?"":nx[1]+" ")+F(nx[2])),nx[3]?h("span",{class:"mute"},nx[3]):null,btn("이 순서 시작하기",()=>run(nx[0]),"red")));
     if(nx)k.push(h("div",{class:"ctl"},btn(lobbyOpen?"게임 목록 접기":"다른 게임 고르기",()=>{lobbyOpen=!lobbyOpen;render()},"lnk")));
-    k.push(h("div",{class:"chips"},ps.map(p=>h("span",{class:"chip"},p.name))));
+    k.push(moodCard());
     if(lobbyOpen||!nx)k.push(h("div",{class:"games"},GAMES.map(([id,e,t,d])=>h("button",{type:"button",onclick:()=>run("game:"+id)},h("span",{class:"e"},ico("game:"+id,e,54)),h("span",{class:"t"},t),h("span",{class:"d"},d)))));
     if(lobbyOpen||!nx)k.push(h("div",{class:"ctl"},btn("루돌프가 골라줘",()=>startGame(rnd(ps.length>=2?["balance","pick","anon","quiz","chosung","bet","mission","rest"]:["balance","quiz","chosung","rest"])),"pine"),h("a",{class:"btn lnk",href:"#plan"},"진행표 보기")));
   }else if(s.game==="intro"){
@@ -1104,29 +1126,21 @@ function drawStage(){
     else{
       k.push(mc(r?"이변의 컵은 "+s.cups.join("번, ")+"번. 맛은 "+s.fl+"였습니다. 표정이 완벽할수록 의심은 정교해집니다.":"다 같이 동시에 마셔요. 태연한 얼굴을 유지하고, 누가 당첨인지 손가락으로 지목해 보세요."));
       k.push(h("div",{class:"big huge",style:"letter-spacing:0"},r?s.cups.join(", ")+"번":bigSt(ICON[gk],tv?150:110)));
-      if(!r&&!tv)k.push(h("div",{class:"card",style:"text-align:center"},peek?h("div",{class:"big"},s.cups.join("번, ")+"번 컵에 "+s.fl):h("p",{},"준비 담당만 눌러요"),btn(peek?"가리기":"준비 담당 확인",()=>{peekN=peek?null:s.n;render()},peek?"ghost":"")));
+      if(!r&&!tv)k.push(h("div",{class:"card",style:"text-align:center"},peek?h("div",{class:"big"},s.cups.join("번, ")+"번 컵에 "+s.fl):hush("준비 담당만 눌러요. 다른 사람은 고개를 돌려 주세요."),btn(peek?"가리기":"준비 담당 확인",()=>{peekN=peek?null:s.n;render()},peek?"ghost":"")));
       if(r)k.push(giveRow("가장 태연했던 사람에게 점수"));
       k.push(foot(r?btn("한 번 더",()=>startGame("taste")):btn("정체 공개",reveal,"red")));
     }
   }else if(s.game==="secret"){
-    const sec=C.stage.secret,has=!!(sec&&sec.mis);
-    const deal=()=>{const ix=shuffle([...SECRET.keys()]),mis={};ps.forEach((p,i)=>mis[p.id]=ix[i%ix.length]);put("stage","secret",{mis,at:Date.now()});party()};
-    if(!r){
-      k.push(mc(has?"지령이 배달됐어요. 각자 폰에서 몰래 확인하고, 밤 결과 확인 때까지 들키지 마세요. 오른쪽 위 이름 버튼에서 언제든 다시 볼 수 있어요.":"식사가 시작되면 한 명씩 비밀 지령을 받아요. 들키지 않고 해내면 3점, 들키면 2점을 잃어요."),bigSt(ICON[gk],tv?170:120));
-      if(has&&act&&sec.mis[me]!=null)k.push(h("div",{class:"ctl"},btn("내 지령 확인",showMission,"")));
-      k.push(foot(ps.length?btn(has?"지령 새로 나눠주기":"지령 나눠주기",deal,has?"ghost":"red"):null,has&&btn("결과 확인하기",()=>setStage({...s,phase:"r"}))));
-    }else{
-      k.push(mc("결과를 확인할 시간이에요. 한 명씩 지령을 공개하고, 해냈는지 들켰는지 정해 주세요. 규칙과 잠시 거리를 두신 분도 솔직하게."));
-      k.push(h("div",{class:"opts"},ps.filter(p=>has&&sec.mis[p.id]!=null).map(p=>h("div",{class:"opt",style:"cursor:default"},p.name,h("small",{},SECRET[sec.mis[p.id]]),h("div",{class:"ctl",style:"margin-top:8px"},h("button",{class:"swatch",type:"button",onclick:()=>{addScore(p.id,3);toast(p.name+" 3점")}},"해냈다 +3"),h("button",{class:"swatch",type:"button",onclick:()=>{addScore(p.id,-2);toast(p.name+" 2점 차감")}},"들켰다 −2"))))));
-      k.push(foot());
-    }
+    drawSecret(s,k,ps,act,r,foot,gk);
+  }else if(s.game==="we"){
+    drawWe(s,k,my,act,r,foot,optBtn);
   }else if(s.game==="teams"){
     const tm=C.stage.teams,has=!!(tm&&tm.t),keys=has?Object.keys(tm.t).sort():[],mine=has&&keys.find(x=>tm.t[x].includes(me));
     const deal=()=>{const ids=shuffle(ps.map(p=>p.id)),t={},n=Math.max(1,Math.ceil(ids.length/2)),rr=shuffle([...ORDERS.keys()]),ru={};ids.forEach((id,i)=>{(t["t"+(i%n)]=t["t"+(i%n)]||[]).push(id)});Object.keys(t).forEach((x,i)=>ru[x]=rr[i%rr.length]);put("stage","teams",{t,r:ru,open:false,at:Date.now()});party()};
     k.push(mc(!has?"제비뽑기로 두 명씩 세 팀을 만들어요. 팀마다 비밀 주문 제약이 하나씩 주어져요.":tm.open?"제약을 공개합니다. 메뉴는 랜덤이지만, 배신의 기미는 꽤 규칙적이네요.":"팀이 정해졌어요. 각자 폰에서 우리 팀 제약을 확인하고, 다른 팀 몰래 주문하세요. 배달이 오면 봉투를 열지 않고 추리합니다."));
     if(has)k.push(h("div",{class:"opts"},keys.map((x,i)=>h("div",{class:"opt"+(x===mine&&!tv?" mine":""),style:"cursor:default"},"ABC"[i]+"팀  "+tm.t[x].map(id=>C.players[id]?C.players[id].name:"?").join(", "),tm.open?h("small",{},ORDERS[tm.r[x]]):null))));
     else k.push(bigSt(ICON[gk],tv?170:120));
-    if(has&&!tm.open&&act&&mine)k.push(h("div",{class:"ctl"},btn("우리 팀 제약 확인",()=>modal(bigSt("a19",90),h("div",{class:"note"},ORDERS[tm.r[mine]],h("small",{},"다른 팀에게는 비밀이에요."))),"")));
+    if(has&&!tm.open&&act&&mine)k.push(h("div",{class:"ctl"},btn("우리 팀 제약 확인",()=>modal(bigSt("a19",90),h("div",{class:"note"},ORDERS[tm.r[mine]]),hush("봉투를 열 때까지 다른 팀에게 말하지 마세요. 배달 앱 화면도 숨겨 주세요.")),"")));
     k.push(foot(ps.length>=2?btn(has?"팀 다시 뽑기":"팀 뽑기",deal,has?"ghost":"red"):null,has&&!tm.open&&btn("제약 공개",()=>put("stage","teams",{...tm,open:true}))));
   }else if(s.game==="whose"){
     k.push(mc(r?"주인은 "+(C.players[s.oby]?C.players[s.oby].name:"누군가")+" 님이었습니다. 맞힌 분께 1점씩 드렸어요.":"트리에서 장식 하나를 꺼냈어요. 이 한 줄, 누가 썼을까요. 쓴 사람은 표정 관리해 주세요."),h("div",{style:"display:grid;place-items:center"},ornPic(s.oe,96)),h("p",{class:"count",style:"font-size:19px"},s.oq),h("div",{class:"big"},"“"+s.oa+"”"));
@@ -1206,7 +1220,7 @@ CATS.push(["옛 카드",Object.keys(VP)],["입체",Object.keys(FP)],["손그림"
 async function partImg(n){let im=PIMG[n];if(!im){im=new Image();im.src=PURL[n];PIMG[n]=im}if(!im.complete||!im.naturalWidth){try{await im.decode()}catch(e){}}return im}
 const catChips=(cur,fn)=>CATS.map(([nm0],i)=>h("button",{class:"swatch"+(i===cur?" on":""),type:"button",style:"flex:none",onclick:()=>fn(i)},nm0));
 let partCat=0,stkCat=0;
-const ICON={"scene:0":"d09","scene:1":"e16","scene:2":"e06","scene:11":"d16","game:secret":"a08","game:rest":"d06","scene:3":"e01","scene:4":"e14","game:topping":"e18","game:balance":"c16","game:minor":"d11","scene:10":"c07","game:dance":"b20","game:teams":"a19","game:bet":"d08","game:ppu":"b03","game:taste":"e12","game:pick":"a11","game:quiz":"a14","game:chosung":"a15","game:liar":"d14","game:allin":"b07","scene:5":"a04","game:whose":"b02","scene:6":"e20","game:anon":"a01","scene:7":"a03","game:shutter":"b05","game:clause":"a10","game:auction":"c03","game:mission":"b09","scene:8":"d17","settle":"a08","scene:9":"b11","game:order":"a13"};
+const ICON={"scene:0":"d09","scene:1":"e16","scene:2":"e06","scene:11":"d16","game:secret":"a08","game:rest":"d06","scene:3":"e01","scene:4":"e14","game:topping":"e18","game:balance":"c16","game:minor":"d11","scene:10":"c07","game:dance":"b20","game:teams":"a19","game:bet":"d08","game:ppu":"b03","game:taste":"e12","game:pick":"a11","game:quiz":"a14","game:chosung":"a15","game:liar":"d14","game:allin":"b07","scene:5":"a04","game:whose":"b02","scene:6":"e20","game:anon":"a01","scene:7":"a03","game:shutter":"b05","game:clause":"a10","game:auction":"c03","game:mission":"b09","scene:8":"d17","settle":"a08","scene:9":"b11","game:order":"a13","game:we":"c08","scene:12":"a06","scene:13":"b16"};
 const BLK=["a04","e06","d08","b20","e16","b05"];
 const hsh=t=>{let x=7;for(const c of String(t))x=(x*31+c.charCodeAt(0))>>>0;return x};
 const avId=id=>{const q=C.players[id];return q&&ST[q.e]?q.e:FACES[hsh(id)%FACES.length]},av=(id,px)=>h("img",{src:PURL[avId(id)],alt:"",width:px,height:px,class:"av",style:"object-fit:contain;flex:none"});
@@ -1778,7 +1792,7 @@ function drawYj(){
     $("#yjAct").replaceChildren(...(yjMe?[B("친구들에게 답장하기",yjWriteReply),B("똑똑, 창문 두드리기",yjKnock,"o")]:[B("별 하나 띄우기",yjWrite)]));
     const rs=yjReplies();
     $("#yjReply").replaceChildren(h("h3",{},yjMe?"내가 보낸 말":f+"가 보낸 말"),rs.length?h("div",{class:"yjlet"},rs.map(r=>h("div",{},r.text,r.at?h("small",{},ago(r.at)):null,h("img",{src:PURL.a16,alt:""})))):h("p",{class:"e"},yjMe?"답장을 남기면 파티에 있는 모든 화면에 떠요.":f+"가 답장하면 여기에 편지로 도착해요."),...(yjMe||tv?[]:[K(f+"가 카톡으로 한 말 옮겨 적기",yjWriteReply)]));
-    $("#yjMore").replaceChildren(...(yjMe?[B("파티 게임도 같이 하기",()=>{location.hash="#tree";scrollTo(0,0)},"o"),B("별을 카드 한 장으로 저장",yjCard,"o"),K("저는 윤정이가 아니에요",()=>{yjMe=false;LS.set("xmas.yj",null);try{history.replaceState(null,"",inviteUrl()+"#yunjung")}catch(e){}render()})]
+    $("#yjMore").replaceChildren(...(yjMe?[B("나에 대해서 적기, 퀴즈에 나와요",aboutForm,"o"),B("파티 게임도 같이 하기",()=>{location.hash="#tree";scrollTo(0,0)},"o"),B("별을 카드 한 장으로 저장",yjCard,"o"),K("저는 윤정이가 아니에요",()=>{yjMe=false;LS.set("xmas.yj",null);try{history.replaceState(null,"",inviteUrl()+"#yunjung")}catch(e){}render()})]
       :[fbBase?B(f+" 전용 링크 보내기",yjInvite,"o"):null,h("div",{class:"yjr2"},B("카드로 저장",yjCard,"o"),B("말 모아 복사",yjCopy,"o")),K(tz?f+"네 시간 바꾸기":f+"네 시간 같이 보기",yjTz)].filter(Boolean)));
   }
   const ph=yjPhotosL(),ps=ph.map(p=>p.a+(photoSrc(p)===BLANK?0:1)).join()+tv+yjMe;
@@ -1841,6 +1855,132 @@ async function yjCard(){
   document.querySelectorAll(".yjcur").forEach((e,k)=>{const id="yjc"+k,s=sn("svg",{viewBox:"0 0 100 400",preserveAspectRatio:"none"}),g=sn("linearGradient",{id,x1:0,x2:1,y1:0,y2:0});[[0,"#0c2a1e"],[.1,"#2f6b50"],[.2,"#12382a"],[.33,"#357457"],[.45,"#10352700".slice(0,7)],[.58,"#3a7c5e"],[.7,"#143d2d"],[.84,"#2f6b50"],[1,"#0b271c"]].forEach(([o,c])=>g.append(sn("stop",{offset:o,"stop-color":c})));
     s.append(sn("defs",{},g),sn("path",{d:"M0 0H98C96 110 70 196 32 246H0Z",fill:"url(#"+id+")"}),sn("path",{d:"M0 246H32C46 296 58 350 60 400H0Z",fill:"url(#"+id+")"}),sn("path",{d:"M0 236Q20 250 35 240L37 254Q18 264 0 252Z",fill:"#d9b364"}));e.append(s)});
 })();
+
+
+/* ===== 미리 말하면 재미없어지는 것 안내 ===== */
+const hush=t=>h("div",{class:"hush"},h("img",{src:PURL.a08,alt:""}),h("span",{},t));
+const SHH=[["트리 장식","내가 어떤 장식을 달고 뭐라고 적었는지. 저녁에 주인을 맞혀요."],["나를 적는 칸","뭐라고 적었는지. 그대로 퀴즈 문제가 돼요."],["내 지령","지령 내용은 물론, 순한 맛인지 매운맛인지도요."],["다른 사람 금지어","본인만 모르고 있어요. 웃음 참는 것까지가 게임이에요."],["우리 팀 주문 제약","배달 봉투를 열 때까지 비밀이에요."],["내가 산 선물","소개할 때 거짓말 하나를 섞어야 해서, 미리 말하면 들통나요."]];
+function shhModal(){modal(h("h3",{style:"font-size:24px;margin-bottom:6px"},"오늘 말하면 안 되는 것"),h("p",{class:"mute",style:"margin:0 0 6px"},"나중에 게임에 쓰여서 미리 알면 재미없어져요."),h("ul",{class:"shh"},SHH.map(([a,b])=>h("li",{},h("b",{},a),b))))}
+
+// 기기마다 한 번, 입장하고 나면 알려 준다
+let shhT=0;
+function shhOnce(){
+  const ok=()=>can()&&!yjMe&&!LS.get("xmas.shh")&&$("#modal").hidden&&$("#ed").hidden&&$("#camBox").hidden;
+  if(shhT||!ok())return;shhT=setTimeout(()=>{shhT=0;if(!ok())return;LS.set("xmas.shh",true);shhModal();$("#modalBody").append(btn("나를 적는 칸부터 채우기",aboutForm,"red"))},900);
+}
+
+/* ===== 나를 적는 칸 ===== */
+const ABF=[["into","요즘 제일 빠져 있는 것","무선 이어폰 두 개째 잃어버리기","요즘 제일 빠져 있는 것은?",0],["fact","아무도 모를 사소한 사실","사실 젓가락질을 이상하게 해요","아무도 모를 사소한 사실은?",0],["hate","절대 못 참는 것","카톡 읽고 답 안 하기","절대 못 참는 것은?",0],["good","올해 나에게 상을 준다면, 상 이름","지각했지만 결국 온 상","올해 스스로에게 주는 상 이름은?",0],["oops","올해 가장 웃긴 실수","회의에서 음소거 안 하고 노래 부름","올해 가장 웃긴 실수는?",0],["vow","2027년 다짐 하나","한 달에 한 번은 혼자 여행 가기","2027년 다짐은?",1],["stop","2027년에 그만둘 것","새벽 세 시에 쇼핑하기","2027년에 그만둘 것은?",1],["go","2027년에 꼭 갈 곳","오로라 보러 핀란드","2027년에 꼭 갈 곳은?",1],["xmas","2027년 크리스마스의 나는","적어도 운전은 하고 있다","2027년 크리스마스에 뭘 하고 있을까?",1]];
+const YJID="yunjung",abMe=()=>yjMe&&!can()?YJID:can()?me:null,abN=id=>{const a=C.about[id]||{};return ABF.filter(f=>String(a[f[0]]||"").trim()).length},who=id=>id===YJID?"윤정이":nm(id);
+const abIds=()=>Object.keys(C.about).filter(id=>abN(id)&&(id===YJID||C.players[id]));
+function aboutForm(){
+  const id=abMe();if(!id){need();return}const a=C.about[id]||{};
+  const save=(k,v)=>{const o={...(C.about[id]||{})};v=v.trim().slice(0,40);if((o[k]||"")===v)return;if(v)o[k]=v;else delete o[k];o.at=Date.now();put("about",id,o)};
+  const F1=y=>ABF.filter(f=>f[4]===y).map(([k,l,ex])=>h("label",{},l,h("input",{type:"text",id:"ab_"+k,maxlength:40,autocomplete:"off",value:a[k]||"",placeholder:"예: "+ex,onchange:e=>save(k,e.target.value)})));
+  modal(h("h3",{style:"font-size:25px"},"나를 적는 칸"),hush("여기 적은 말이 그대로 퀴즈가 돼요. 퀴즈가 끝날 때까지 뭐라고 적었는지 말하지 마세요."),h("p",{class:"mute",style:"margin:0"},"다 안 채워도 돼요. 나인 줄 모르게, 하지만 거짓말은 말고요."),h("div",{class:"abf"},h("h4",{},"나에 대해서"),F1(0),h("h4",{},"2027년의 나"),F1(1)),
+    btn("저장하기",()=>{for(const f of ABF)save(f[0],$("#ab_"+f[0]).value);closeModal();const n=abN(id);toast(n?n+"칸 적었어요. 퀴즈 때까지 비밀!":"아직 비어 있어요. 언제든 다시 적을 수 있어요.")},"red"));
+}
+// 다짐판: 파티 끝에 다 같이 연다
+let vowArm=0;
+function vowBoard(){
+  const ids=abIds().filter(id=>ABF.some(f=>f[4]&&C.about[id][f[0]]));if(!ids.length)return toast("아직 적은 다짐이 없어요.");
+  if(!C.stage.vow){if(Date.now()-vowArm>5000){vowArm=Date.now();return toast("열면 모두의 다짐이 공개돼요. 퀴즈가 끝났으면 한 번 더 눌러 주세요.")}put("stage","vow",{at:Date.now()});put("stage","feed",{t:"2027 다짐판이 열렸어요. 진행표 맨 위에서 볼 수 있어요.",at:Date.now()})}
+  const txt=["2027년, 우리가 하기로 한 것",""].concat(...ids.map(id=>[who(id),...ABF.filter(f=>f[4]&&C.about[id][f[0]]).map(f=>"  "+f[1]+": "+C.about[id][f[0]]),""])).join("\n");
+  modal(h("h3",{style:"font-size:25px"},"2027 다짐판"),h("p",{class:"mute",style:"margin:4px 0"},"내년 크리스마스에 다시 열어서 확인해요."),h("ul",{class:"shh"},ids.map(id=>h("li",{},h("b",{},who(id)),ABF.filter(f=>f[4]&&C.about[id][f[0]]).map(f=>h("div",{},h("span",{class:"mute"},f[1]+": "),C.about[id][f[0]]))))),btn("글로 복사해서 단톡방에 남기기",()=>navigator.clipboard.writeText(txt).then(()=>toast("복사했어요")).catch(()=>modal(h("pre",{style:"white-space:pre-wrap;font:inherit;margin:0"},txt))),"red"));
+}
+let ptSig="";
+function drawPlanTop(){
+  const id=abMe(),ids=abIds(),n=id?abN(id):0,sig=[id,n,ids.length,P().length,tv,!!C.stage.vow].join();if(sig===ptSig)return;ptSig=sig;
+  $("#planTop").replaceChildren(h("div",{class:"card"},h("h3",{},"나를 적는 칸"),h("p",{class:"mute",style:"margin:0 0 10px"},"나에 대한 것과 2027년 다짐을 적어 두면, 저녁에 \"이거 누구게\" 퀴즈로 나와요. "+(ids.length?"지금 "+ids.length+"명이 적었어요.":"아직 아무도 안 적었어요.")),tv?null:btn(n?"내 칸 고치기 ("+n+"/"+ABF.length+")":"적으러 가기",aboutForm,"red"),C.stage.vow||ids.length>1&&tv===false?btn(C.stage.vow?"2027 다짐판 보기":"파티 끝에 다짐판 열기",vowBoard,"lnk"):null),
+    h("div",{class:"card"},h("h3",{},"오늘 말하면 안 되는 것"),h("p",{class:"mute",style:"margin:0 0 10px"},"트리 장식, 나를 적는 칸, 지령, 금지어, 팀 제약, 선물. 다 나중에 맞히는 게임에 쓰여요."),btn("왜 비밀인지 보기",shhModal,"ghost")));
+}
+
+/* ===== 우리 퀴즈 ===== */
+// who: 이 말을 쓴 사람 맞히기, what: 이 사람이 쓴 답 맞히기
+function weMake(used){
+  used=used||[];const ids=abIds(),pool=[];
+  for(const id of ids)for(const f of ABF){const t=C.about[id][f[0]];if(!t||used.includes(id+f[0]))continue;const others=[...new Set(ids.filter(o=>o!==id).map(o=>C.about[o][f[0]]).filter(x=>x&&x!==t))];pool.push({id,f,t,others})}
+  if(!pool.length)return null;const a=rnd(pool),what=a.others.length>=2&&Math.random()<.4;
+  return{qt:what?"what":"who",fk:a.f[0],sub:a.id,ans:a.t,opt:what?shuffle([a.t,...shuffle(a.others).slice(0,3)]):null,used:[...used,a.id+a.f[0]].slice(-120)};
+}
+const weIds=()=>[...P().map(p=>p.id),...(abN(YJID)?[YJID]:[])],weRight=s=>s.qt==="who"?s.sub:s.opt.indexOf(s.ans);
+function weScore(s){const ok=votes().filter(v=>v.v===weRight(s)&&v.pid!==s.sub&&C.players[v.pid]);for(const v of ok)addScore(v.pid,1);if(!ok.length&&s.qt==="who"&&C.players[s.sub]&&votes().some(v=>v.pid!==s.sub))addScore(s.sub,2)}
+function drawWe(s,k,my,act,r,foot,optBtn){
+  const f=ABF.find(x=>x[0]===s.fk)||ABF[0],w=who(s.sub),right=weRight(s),ok=votes().filter(v=>v.v===right&&v.pid!==s.sub&&C.players[v.pid]).map(v=>nm(v.pid)),q=s.qt==="who";
+  k.push(mc(r?(q?"주인은 "+w+"! ":"정답은 "+s.ans+"! ")+(ok.length?ok.join(", ")+" 1점씩.":q&&C.players[s.sub]?"아무도 몰랐어요. 완벽하게 숨은 "+w+", 2점.":"아무도 못 맞혔어요. 우리 정말 친한 거 맞죠?"):q?"이 말을 쓴 사람은 누구일까요? 쓴 본인도 모르는 척 아무나 골라 주세요. 아무도 못 맞히면 쓴 사람이 2점이에요.":w+"의 답은 어느 걸까요? 나머지는 전부 다른 친구가 쓴 답이에요."),
+    h("p",{class:"count",style:"font-size:20px"},q?f[1]:w+"에게 물었어요"),q?h("div",{class:"big"},"“"+s.ans+"”"):h("div",{class:"big"},f[3]));
+  const keys=q?weIds():s.opt.map((_,i)=>i),lb=x=>q?who(x):s.opt[x];
+  if(r)k.push(h("div",{class:"opts two"},tally(votes(),keys,lb,right)),h("p",{class:"count"},q?w+", 자세한 설명 30초 부탁해요.":"다른 답들은 누가 썼는지 밝혀도 돼요."));
+  else if(!q&&act&&me===s.sub)k.push(hush("내 얘기라서 이번엔 쉬어요. 표정 관리만 해 주세요."),progress());
+  else k.push(h("div",{class:"opts two"},keys.map(x=>optBtn(x,lb(x)))),progress());
+  k.push(foot(r?btn("다음 문제",nextRound):btn("정답 공개",reveal,"red"),!r&&btn("다른 문제",nextRound,"lnk")));
+}
+
+/* ===== 뭐 하고 싶어요? ===== */
+const MOOD=[
+["b06","배 터지게 웃고 싶다",[["game:dance","한 명만 다른 노래에 춤춰요. 본인도 모르고 진지하게 춰서 웃겨요."],["game:shutter","불 끄고 숨다가 번쩍. 사진에 찍힌 얼굴이 하이라이트예요."],["game:ppu","가짜 신호에 빨대로 달려들어요. 손이 먼저 나간 사람이 져요."]]],
+["d06","배불러서 못 움직이겠다",[["game:bet","한 명만 고생하고 나머지는 누워서 성공, 실패만 걸어요."],["game:rest","누운 채로 한 문제씩. 폰도 필요 없어요."],["game:balance","둘 중 하나만 고르면 끝이에요."]]],
+["c08","서로 더 알고 싶다",[["game:we","각자 적은 비밀과 2027 다짐으로 내는 퀴즈예요."],["game:whose","트리에 적힌 한 줄, 누가 썼는지 맞혀요."],["game:anon","누가 뽑았는지는 끝까지 비밀이라 솔직해져요."]]],
+["d11","속이고 의심하고 싶다",[["game:liar","한 명만 제시어를 몰라요. 가장 무난한 심리전이에요."],["game:taste","레몬즙을 마시고도 태연한 척해요."],["scene:5","봉투를 안 열고 거짓말로 자기 음식을 팔아요."]]],
+["d16","하루 종일 몰래 하고 싶다",[["game:secret","지령을 몰래 해내고, 수상한 친구는 신고해요."],["scene:11","내 금지어만 나에게 안 보여요. 서로 말하게 유도해요."]]],
+["b07","점수를 뒤집고 싶다",[["game:allin","한 문제에 전 재산을 걸 수 있어요. 꼴찌에게 추천해요."],["game:clause","1등과 꼴찌가 뒤바뀌는 카드가 있어요."],["game:auction","몰래 점수를 걸고 권리를 사요. 겹치면 둘 다 망해요."]]],
+["a15","딱 한 판만 짧게",[["game:chosung","먼저 외치면 끝. 준비물도 없어요."],["game:minor","남들이 안 고를 쪽을 고르면 2점이에요."],["game:mission","걸린 사람만 고생해요."]]],
+["e06","먹으면서 하고 싶다",[["game:topping","꼴찌가 고른 토핑을 1등이 먹어요."],["game:teams","팀끼리 몰래 이상한 조건으로 배달을 시켜요."],["game:pick","케이크 먹으면서 한 명씩 지목해요."]]]];
+let moodSel=null;
+const recName=k=>{const g=GAMES.find(x=>"game:"+x[0]===k);return g?g[2]:F((SCENES[+k.slice(6)]||{}).t||"")};
+function moodCard(){return h("div",{class:"card mood"},h("h3",{},"지금 뭐 하고 싶어요?"),MOOD.map(([im,t,rs],i)=>h("div",{class:"m"+(i===moodSel?" on":"")},h("button",{type:"button","aria-expanded":i===moodSel?"true":"false",onclick:()=>{moodSel=moodSel===i?null:i;render()}},h("img",{src:PURL[im],alt:""}),h("span",{},t),h("i",{},i===moodSel?"접기":recName(rs[0][0]))),i===moodSel?h("div",{class:"rec"},rs.map(([k,w],j)=>{const nd=(GUIDE[k]||{}).need;return h("button",{type:"button",onclick:()=>{moodSel=null;run(k)}},h("b",{},(j?"":"이거다! ")+recName(k)),w,nd&&nd!=="없음"&&nd!=="각자 폰"?h("small",{},"준비물: "+nd):null)})):null)))}
+
+/* ===== 시크릿 지령 ===== */
+// {a} 받은 사람이 아닌 다른 친구, {b} 또 다른 친구
+const MILD=["{a}에게 \"너 오늘 좀 다르다\"라고 말하고, 뭐가 다르냐고 물으면 끝까지 알려 주지 않기","세 명에게 따로따로 \"이거 너만 알아\"라며 전부 다른 이야기를 속삭이기","{a}{이가} 말할 때마다 폰에 받아 적는 척하기. \"뭐 적어?\"라는 말이 나오면 성공","아무도 안 물어봤는데 \"그건 내 변호사랑 얘기해\"를 세 번 말하기","{a}의 사진 배경에 몰래 세 번 찍히기","음식이 나올 때마다 심사위원처럼 평가하기. 누가 그만하라고 하면 성공","{a}에게서 아무 물건이나 하나 빌린 뒤, 돌려 달라고 할 때까지 자연스럽게 내 것처럼 쓰기","\"내가 내일 뉴스에 나오면\"으로 시작하는 말을 두 번 하기","{a}{을를} 다른 이름으로 세 번 부르기. 고쳐 주면 \"알아\"라고만 하기","세상에 없는 영화를 지어내서 추천하기. 누가 \"들어 본 것 같아\"라고 하면 성공","{a}의 컵을 들키지 않고 세 번 채워 주기","누가 웃길 때마다 혼자 박수 치기. 다른 사람이 따라 치면 성공","{a}{이가} 한 말을 5분 뒤에 내가 생각해 낸 것처럼 그대로 다시 말하기","아주 평범한 물건 하나를 골라 \"이거 진짜 좋은 거다\"라며 두 명에게 만져 보게 하기"];
+const HOT=["{a}{과와} {b}{이가} 서로 칭찬하게 만들기. 내가 시킨 게 들통나면 실패","없는 게임 규칙을 하나 지어내서, 모두가 한 판 내내 지키게 만들기","없던 추억을 \"우리 작년에 그랬잖아\"로 꺼내서 두 명에게 \"아, 맞다\"를 듣기","{a}에게서 \"미안해\"를 듣기. 내가 먼저 미안하다고 하면 실패","다 같이 한 방향을 3초 넘게 쳐다보게 만들기","{a}{이가} 나를 안아 주게 만들기. 안아 달라고 말하면 실패","{a}{이가} 노래 한 소절을 부르게 만들기. \"불러 봐\"라고 말하면 실패","{a}{이가} {b}{을를} 지령으로 신고하게 만들기. 가짜 단서를 흘려도 돼요","누군가 나를 엉뚱한 지령으로 신고하게 만들기. 수상한 척은 자유","다 같이 윤정이에게 보내는 영상을 10초 넘게 찍게 만들기. 먼저 찍자고 말하면 실패","{a}{이가} 자리에서 일어나 춤추게 만들기. 게임 중에 추는 춤은 빼고","두 사람이 진지하게 토론할 만큼 쓸데없는 주제를 던져서 1분 넘게 끌기","{a}{과와} {b}의 자리를 서로 바꾸게 만들기. 바꾸라고 말하면 실패","나 혼자만 아는 유행어를 만들어서, 다른 사람 입에서 한 번 나오게 하기"];
+const secOf=id=>C.stage["sec_"+id],secAny=()=>P().some(p=>secOf(p.id)),secPut=(id,o)=>put("stage","sec_"+id,{...(secOf(id)||{log:[]}),...o,at:Date.now()});
+const sus=()=>{const s=C.stage.sus;return s&&s.st==="wait"&&Date.now()-s.at<9e5?s:null};
+let susSeen=0;
+function secDeal(){for(const p of P())if(!secOf(p.id))secPut(p.id,{m:null});put("stage","feed",{t:"지령이 도착했어요. 게임 탭에서 봉투를 골라 주세요. 절대 비밀!",at:Date.now()});party()}
+function secPick(hot){
+  const o=secOf(me)||{log:[]},used=[...P().map(p=>(secOf(p.id)||{}).k),...(o.log||[]).map(l=>l.k)],L=hot?HOT:MILD,ot=shuffle(P().filter(p=>p.id!==me));
+  let ix=[...L.keys()].filter(i=>!used.includes((hot?"h":"m")+i)&&(ot.length>1||!L[i].includes("{b}"))&&(ot.length||!L[i].includes("{a}")));if(!ix.length)ix=[...L.keys()].filter(i=>!L[i].includes("{"));const i=rnd(ix);
+  secPut(me,{k:(hot?"h":"m")+i,m:fillQ(L[i],ot[0]?ot[0].name:"누군가",ot[1]?ot[1].name:"누군가"),pt:hot?4:2});showMission();
+}
+const secEnd=(id,st)=>{const o=secOf(id);if(o&&o.m)secPut(id,{m:null,k:null,log:[...(o.log||[]),{k:o.k,m:o.m,pt:o.pt,st}]})};
+function showMission(){
+  const o=can()&&secOf(me);if(!can())return void need();
+  if(!o)return secAny()?(secPut(me,{m:null}),showMission()):toast("아직 지령을 나눠주지 않았어요.");
+  const n=(o.log||[]).length;
+  if(!o.m)return modal(h("h3",{style:"font-size:24px;text-align:center"},n?"다음 봉투를 골라 주세요":"봉투를 하나 골라 주세요"),h("div",{class:"env"},h("button",{type:"button",onclick:()=>secPick(0)},h("img",{src:PURL.a01,alt:""}),"순한 맛",h("small",{},"2점, 혼자서도 가능")),h("button",{type:"button",onclick:()=>secPick(1)},h("img",{src:PURL.a19,alt:""}),"매운맛",h("small",{},"4점, 남을 움직이기"))),hush("어떤 봉투를 골랐는지도 비밀이에요. 신고당해서 들키면 2점을 잃어요."));
+  modal(h("h3",{style:"font-size:22px;text-align:center"},(o.pt>2?"매운맛":"순한 맛")+" 지령, "+o.pt+"점"),h("div",{class:"misn"},o.m),hush("소리 내어 읽지 말고, 화면을 보여 주지도 마세요."),btn("해냈어요, 다음 지령 받기",()=>{secEnd(me,"claim");toast("밤에 다 같이 확인하고 점수를 줘요");showMission()},"red"),btn("수상한 사람 신고하기",susAsk,"ghost"),n?h("p",{class:"count"},"지금까지 "+n+"개 했어요"):null);
+}
+function susAsk(){
+  if(!need())return;if(sus())return toast("먼저 들어온 신고를 처리하는 중이에요.");let to=null;const go=btn("신고하기",()=>{const t=inp.value.trim();if(!to)return toast("누가 수상한지 골라 주세요.");if(!t)return toast("무슨 지령 같은지 적어 주세요.");put("stage","sus",{by:me,to,t:t.slice(0,60),at:Date.now(),st:"wait"});put("stage","feed",{t:nm(me)+josa(nm(me))+" "+nm(to)+"의 지령을 신고했어요: “"+t.slice(0,60)+"”",at:Date.now()});closeModal()},"red"),inp=h("input",{type:"text",maxlength:60,"aria-label":"무슨 지령 같은지",placeholder:"예: 자꾸 우리 물을 채워 주고 있어"});
+  const box=h("div",{class:"yjhint"},P().filter(p=>p.id!==me).map(p=>h("button",{type:"button",class:"swatch",onclick:e=>{to=p.id;box.querySelectorAll(".swatch").forEach(b=>b.classList.toggle("on",b===e.currentTarget))}},p.name)));
+  modal(h("h3",{style:"font-size:24px;margin-bottom:8px"},"누가 수상해요?"),box,inp,h("p",{class:"mute",style:"margin:8px 0 0"},"맞으면 내가 1점, 상대는 −2점. 틀리면 내가 −1점이에요. 비슷하게만 맞혀도 인정이에요."),go);
+}
+function susReply(yes){
+  const s=sus();if(!s||s.to!==me)return closeModal();put("stage","sus",{...s,st:yes?"y":"n"});
+  if(yes){const m=(secOf(me)||{}).m;secEnd(me,"caught");addScore(me,-2);addScore(s.by,1);put("stage","feed",{t:"들켰어요! "+nm(me)+"의 지령은 “"+m+"”였어요.",at:Date.now()})}
+  else{addScore(s.by,-1);put("stage","feed",{t:"아니래요. "+nm(s.by)+" 1점 잃었어요. 근데 "+nm(me)+" 표정이…",at:Date.now()})}
+  closeModal();if(yes)setTimeout(showMission,900);
+}
+function susCheck(){
+  const s=sus();if(!s||s.to!==me||!can()||susSeen===s.at||!$("#modal").hidden||!$("#ed").hidden)return;susSeen=s.at;const m=(secOf(me)||{}).m;
+  modal(h("h3",{style:"font-size:24px;text-align:center"},nm(s.by)+josa(nm(s.by))+" 나를 신고했어요"),h("div",{class:"misn"},"“"+s.t+"”"),h("p",{class:"count"},m?"내 지령: "+m:"지금 받은 지령이 없어요."),m?btn("들켰어요… (−2점)",()=>susReply(1),"red"):null,btn("아닌데요?",()=>susReply(0),"ghost"),h("p",{class:"mute",style:"font-size:14px"},"비슷하게 맞혔으면 인정해 주세요. 밤에 지령이 전부 공개돼요."));
+}
+function drawSecret(s,k,ps,act,r,foot,gk){
+  const has=secAny();
+  if(!r){
+    k.push(mc(has?"지령이 돌고 있어요. 각자 폰에서 봉투를 고르고, 들키지 않게 해내세요. 하나를 끝내면 다음 지령을 또 받을 수 있어요. 수상한 사람은 바로 신고하세요.":"한 명씩 비밀 지령을 받아요. 순한 맛은 2점, 매운맛은 4점. 신고당해서 들키면 2점을 잃어요."),bigSt(ICON[gk],tv?170:120));
+    if(has&&act)k.push(h("div",{class:"ctl"},btn(secOf(me)&&secOf(me).m?"내 지령 보기":"봉투 고르기",showMission,"red"),btn("수상한 사람 신고",susAsk,"ghost")));
+    if(has)k.push(h("div",{class:"chips"},ps.map(p=>{const o=secOf(p.id);return h("span",{class:"chip"+(o&&(o.m||(o.log||[]).length)?" done":"")},p.name+(o&&(o.log||[]).length?" "+o.log.length+"개째":""))})),hush("지령 내용은 밤 결과 확인 때까지 비밀이에요. 신고할 때 말고는 물어보지도 마세요."));
+    if(!has||ps.some(p=>!secOf(p.id)))k.push(foot(ps.length?btn(has?"아직 못 받은 사람에게 나눠주기":"지령 나눠주기",secDeal,has?"ghost":"red"):null,has&&btn("결과 확인하기",()=>setStage({...s,phase:"r"}),"lnk")));else k.push(foot(btn("결과 확인하기",()=>setStage({...s,phase:"r"}),"ghost")));
+  }else{
+    k.push(mc("지령 공개 시간이에요. 한 명씩 읽고, 정말 해냈는지 다 같이 정해 주세요. 증인이 없으면 연기라도 다시 보여 주세요."));
+    const judge=(p,i,ok)=>()=>{const o=secOf(p.id);if(!o)return;if(i<0)secPut(p.id,{m:null,k:null,log:[...(o.log||[]),{k:o.k,m:o.m,pt:o.pt,st:ok?"ok":"no"}]});else secPut(p.id,{log:o.log.map((l,j)=>j===i?{...l,st:ok?"ok":"no"}:l)});const pt=i<0?o.pt:o.log[i].pt;if(ok){addScore(p.id,pt);toast(p.name+" "+pt+"점")}};
+    const lab={ok:"해냈다",no:"실패",caught:"들켰다 −2"},L=ps.filter(p=>secOf(p.id)&&(secOf(p.id).m||(secOf(p.id).log||[]).length));
+    k.push(L.length?h("div",{class:"opts"},L.map(p=>{const o=secOf(p.id),it=[...(o.log||[]).map((l,i)=>[l,i]),...(o.m?[[{m:o.m,pt:o.pt,st:"now"},-1]]:[])];return h("div",{class:"opt",style:"cursor:default"},p.name,it.map(([l,i])=>h("div",{class:"jr"},l.m,lab[l.st]?h("b",{},lab[l.st]+(l.st==="ok"?" +"+l.pt:"")):h("div",{class:"ctl"},h("button",{class:"swatch",type:"button",onclick:judge(p,i,1)},"해냈다 +"+l.pt),h("button",{class:"swatch",type:"button",onclick:judge(p,i,0)},"못 했다")))))})):h("p",{class:"count"},"아직 받은 지령이 없어요."));
+    k.push(foot());
+  }
+}
 
 // 입장, 사람 바꾸기
 function drawFaces(){$("#emoPick").replaceChildren(...FACES.map(e=>h("button",{class:"emo"+(e===face?" on":""),type:"button","aria-label":PNAME[e],onclick:()=>{face=e;drawFaces()}},h("img",{src:A("st/"+e+".webp"),alt:"",width:40,height:40,style:"object-fit:contain"}))))}
