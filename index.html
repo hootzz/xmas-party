@@ -73,8 +73,8 @@ main,header,nav,#status{position:relative;z-index:1}
 </style>
 <section id="join" class="card" hidden>
   <h2>어서 와요, 누구세요?</h2>
-  <p class="mute">이름만 넣으면 이 폰이 내 리모컨이 돼요.</p>
-  <div class="opts two" id="joinList" style="margin:10px 0"></div><p class="mute" id="joinOr">내 이름이 없으면 아래에서 새로 만들어요.</p><form id="joinForm">
+  <p class="mute">내 이름을 누르면 이 폰이 내 리모컨이 돼요.</p>
+  <div class="opts two" id="joinList" style="margin:10px 0"></div><p class="mute" id="joinOr">목록에 없으면 아래에서 새로 만들어요.</p><form id="joinForm">
     <label for="joinName" class="vh">이름</label>
     <input type="text" id="joinName" maxlength="10" autocomplete="off" placeholder="이름이나 별명">
     <p style="margin:12px 0 8px">내 캐릭터 고르기</p>
@@ -269,6 +269,12 @@ button.opt:active{transform:translateY(2px);box-shadow:none}
 .rk:first-child{background:var(--gold)}
 .rk .n{flex:1;font:21px var(--disp)}.rk .s{font:26px var(--disp);color:var(--red);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
 .rk button{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+</style>
+<style>
+.shop{display:grid;gap:14px;text-align:left;width:min(620px,100%);margin:6px auto}.shop h4{font:700 20px var(--disp);color:var(--red);margin:0 0 2px}
+.shop button{appearance:none;border:0;border-bottom:1px solid #e0d3ba;background:none;width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:48px;padding:6px 0;font:17px/1.35 "Gowun Dodum",sans-serif;color:var(--ink);cursor:pointer}
+.shop button i{flex:none;width:24px;height:24px;border:1.5px solid var(--ink);border-radius:6px;background:#fff;display:grid;place-items:center}.shop button.on i{background:#1f5a3f;border-color:#1f5a3f}.shop button.on i::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}.shop button.on span{color:var(--mute);text-decoration:line-through}
+@media(min-width:900px){.tv .shop{grid-template-columns:1fr 1fr;width:min(1000px,100%)}}
 </style>
 <style>
 .hush{display:flex;gap:10px;align-items:center;text-align:left;background:#f6e4df;color:#6d1520;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:15px;line-height:1.4}.hush img{width:30px;height:30px;object-fit:contain;flex:none}.tv .hush{font-size:21px;max-width:900px;margin:10px auto}
@@ -622,11 +628,11 @@ const PRIZES=["설거지 면제권","선물 가장 먼저 고르기","케이크 
 const FAKES=["푸","음","삐","잠깐","준비","부","뿡","후","쁘","뽀"];
 const ROUL={mission:{pool:MISSION,who:1,idle:"룰렛을 돌리면 한 명과 미션이 뽑혀요. 뽑히면 무르기 없기!",e:"",b:"룰렛 돌리기"},topping:{pool:TOPPING,idle:"꼴찌가 1등의 한정선에 올릴 히든 토핑을 뽑아요. 겉은 한정선인데 속은 어떨지 봅시다.",e:"",b:"토핑 뽑기"},clause:{pool:CLAUSE,idle:"뒤집기 카드는 판을 뒤집는 변수예요. 뽑힌 대로 바로 해요.",e:"",b:"카드 뽑기"},rest:{pool:REST,idle:"그렇다면 몸은 두고, 머리만 쓰겠습니다.",e:"",b:"한 문제 꺼내기"}};
 const SCENES=[
-{t:"마트 장보기와 육회 포장",who:"윤기, 효정, 혜민",mc:"10시 30분, 장보기 팀이 출발합니다. 육회는 꼭 포장해 오세요. 영수증은 버리지 말기."},
-{t:"케이크 픽업",who:"픽업은 승은, 도예. 다연은 지금 출발",mc:"11시, 케이크 팀이 움직입니다. 달콤한 건 케이크까지예요. 흔들지 말고 조심히 와 주세요."},
+{t:"육회와 다이소",who:"효정, 윤기. 10시 30분에 먼저 출발",mc:"10시 30분, 효정과 윤기가 먼저 움직입니다. 육회를 포장하고 다이소에서 필요한 걸 사 와요. 아래 목록을 누르면 두 사람 폰에서 같이 지워져요.",shop:1},
+{t:"케이크 픽업",who:"승은, 도예",mc:"11시, 케이크 팀이 움직입니다. 달콤한 건 케이크까지예요. 흔들지 말고 조심히 와 주세요."},
 {t:"점심 식사",who:"12시 30분. 육회와 배달 음식",mc:"점심시간이에요. 식사를 시작하면 각자 시크릿 지령을 받아요.",next:["game:secret","시크릿 지령 나눠주기"]},
 {t:"다 같이 트리 꾸미기",who:"각자 폰에서 장식 달고 쪽지 걸기",mc:"트리를 꾸밀 시간이에요. 장식을 달고, 랜덤으로 뽑힌 한 명에게 쪽지도 걸어 주세요.",tab:"tree",tabL:"트리로 가기"},
-{t:"한정선 재료 고르기",who:"점수 높은 순서대로 재료를 고르세요",mc:"지금 점수 순서대로 재료를 하나씩 먼저 고릅니다. 끝나면 꼴찌가 1등에게 히든 토핑을 올려요.",rank:1,next:["game:topping","히든 토핑 뽑기"]},
+{t:"한정선 재료 고르기",who:"다연이 만들어 온 재료를 점수 순서대로",mc:"다연이 집에서 준비해 온 재료예요. 박수 한 번 치고, 지금 점수 순서대로 재료를 하나씩 먼저 고릅니다. 끝나면 꼴찌가 1등에게 히든 토핑을 올려요.",rank:1,next:["game:topping","히든 토핑 뽑기"]},
 {t:"배달 봉투 추리전",who:"봉투는 열지 않기. 무게, 향, 짧은 설명만",mc:"배달이 도착했어요. 봉투를 열지 말고 무게와 향, 팀의 짧은 설명만 듣고 고릅니다. 거짓말은 허용이에요. 점수 높은 팀부터 고르세요.",rank:1,next:["game:teams","팀과 제약 보기"]},
 {t:"케이크 타임",who:"초를 켜고, 사진 먼저",mc:"케이크를 자를 시간이에요. 달콤한 건 케이크까지입니다. 다음 질문은 설탕을 빼겠습니다.",next:["game:anon","익명 질문 시작"]},
 {t:"크리스마스 네 컷",who:"영상 한 번이면 네 컷이 나와요",mc:"포토부스를 엽니다. 폰에서 영상을 8초쯤 찍으면 네 컷이 자동으로 나와요. 앨범에 걸면 이 화면에 떠요.",tab:"booth",tabL:"네 컷 찍으러 가기"},
@@ -635,11 +641,12 @@ const SCENES=[
 {t:"{f}에게 한마디",who:"{f}의 창가",mc:"{f}의 하늘에 별을 띄울 시간이에요. 한마디가 별 하나가 돼요. {f}도 자기 링크로 들어와 읽고 답장할 수 있어요.",tab:"yunjung",tabL:"한마디 남기러 가기"},
 {t:"하루 종일 금지어",who:"지금부터 밤까지, 다른 게임을 하는 동안에도 계속",mc:"하루 종일 하는 게임을 시작합니다. 각자 금지어를 하나씩 받는데, 내 금지어만 나에게 안 보여요. 서로 말하게 유도해 보세요.",tab:"score",tabL:"점수 탭에서 금지어 나눠주기"},
 {t:"나를 적는 칸",who:"각자 폰에서, 옆 사람 몰래",mc:"나에 대한 것과 2027년 다짐을 적어 주세요. 저녁에 이 말들이 그대로 퀴즈가 됩니다. 뭐라고 적었는지는 절대 말하지 마세요.",tab:"plan",tabL:"적으러 가기"},
-{t:"2027 다짐판",who:"내년 크리스마스에 다시 확인하기",mc:"모두의 2027년 다짐을 공개할 시간이에요. 한 명씩 읽고, 지킬 수 있을지 솔직하게 말해 주세요.",next:["vow","다짐판 열기"]}];
+{t:"2027 다짐판",who:"내년 크리스마스에 다시 확인하기",mc:"모두의 2027년 다짐을 공개할 시간이에요. 한 명씩 읽고, 지킬 수 있을지 솔직하게 말해 주세요.",next:["vow","다짐판 열기"]},
+{t:"다 같이 모이기",who:"다연은 한정선 재료를 들고, 혜민은 대전에서",mc:"다연은 집에서 한정선 재료를 만들어 오고, 혜민은 대전에서 올라오는 중이에요. 먼저 온 사람은 두 사람 자리부터 맡아 주세요."}];
 const PLAN=[
-{h:"오전",t:"10:30부터",a:0,items:[["scene:0","","장보기와 육회 포장","10:30 윤기, 효정, 혜민"],["scene:1","","케이크 픽업","11:00 승은, 도예, 다연"]]},
+{h:"오전",t:"10:30부터",a:0,items:[["scene:0","","육회와 다이소","10:30 효정, 윤기"],["scene:1","","케이크 픽업","11:00 승은, 도예"],["scene:14","","다 같이 모이기","12:30까지 다연, 혜민"]]},
 {h:"점심",t:"12:30",a:12.4,items:[["scene:2","","점심 식사","육회와 배달"],["scene:11","","하루 종일 금지어","밤까지 계속"],["scene:12","","나를 적는 칸","저녁 퀴즈에 쓰여요"],["game:secret","","시크릿 지령","식사 시작할 때"]]},
-{h:"낮",t:"느긋하게",a:13.5,items:[["game:rest","","누워서 한 문제","움직이기 어려울 때"],["scene:3","","트리 꾸미기","장식과 쪽지"],["scene:4","","한정선 재료 고르기","점수 순서로 먼저 고르기"],["game:topping","","히든 토핑","꼴찌가 1등에게"],["game:balance","","밸런스 게임","몸풀기"],["game:minor","","눈치 게임","적은 쪽이 이겨요"],["scene:10","","{f}에게 한마디","창가에 별 띄우기"]]},
+{h:"낮",t:"느긋하게",a:13.5,items:[["game:rest","","누워서 한 문제","움직이기 어려울 때"],["scene:3","","트리 꾸미기","장식과 쪽지"],["scene:4","","한정선 재료 고르기","다연이 준비한 재료"],["game:topping","","히든 토핑","꼴찌가 1등에게"],["game:balance","","밸런스 게임","몸풀기"],["game:minor","","눈치 게임","적은 쪽이 이겨요"],["scene:10","","{f}에게 한마디","창가에 별 띄우기"]]},
 {h:"오후",t:"슬슬 움직이기",a:15,items:[["game:dance","","라이어 댄스","릴스 찍으면서"],["game:teams","","2:2:2 비밀 배달","팀과 주문 제약"],["game:bet","","조용한 내기","배달 기다리며"],["game:ppu","","뿌 타이밍","빨대 준비"],["game:taste","","포커페이스 시음","컵 여섯 개"],["game:pick","","지목 게임",""],["game:quiz","","크리스마스 퀴즈",""],["game:chosung","","초성 퀴즈",""],["game:liar","","라이어 게임",""],["game:allin","","올인 퀴즈쇼","점수 걸고 맞히기"]]},
 {h:"저녁",t:"배달 오면",a:18,items:[["scene:5","","배달 봉투 추리전","열지 않고 고르기"],["game:whose","","누가 달았게","트리의 한 줄 주인 맞히기"],["game:we","","우리 퀴즈","비밀과 2027 다짐"],["scene:6","","케이크 타임",""],["game:anon","","익명 질문","표 수 맞히기"],["scene:7","","크리스마스 네 컷","앨범에 걸기"]]},
 {h:"밤",t:"22:00까지",a:20,items:[["game:shutter","","암전 셔터","불 끄고"],["game:clause","","뒤집기 카드","점수 뒤집기"],["game:auction","","비밀 경매","점수를 걸어요"],["game:allin","","올인 퀴즈쇼","역전 기회"],["game:mission","","미션 룰렛",""],["scene:8","","선물 교환","진실과 거짓"],["settle","","지령 결과 확인","들켰나요"],["scene:13","","2027 다짐판","다 같이 열어 보기"],["scene:9","","마무리와 기록지","22:00"]]}];
@@ -721,8 +728,8 @@ function draw(){
   if(mode==="view")b.textContent="이 계정은 보기만 할 수 있어요. 파티 주인이 공유 메뉴에서 편집자로 초대하면 같이 누를 수 있어요.";
   const wsig=tv?"tv":can()?me+avId(me)+C.players[me].name:"";if(wsig!==whoSig){whoSig=wsig;$("#who").replaceChildren(...(tv?["모니터"]:can()?[av(me,26),C.players[me].name]:["입장하기"]))}
   $("#join").hidden=!(!tv&&!can()&&(loaded||!me))||(yjMe&&tab==="yunjung");
-  const jl=P(),js=jl.map(p=>p.id+p.name).join();
-  if(js!==joinSig){joinSig=js;$("#joinList").replaceChildren(...jl.map(p=>h("button",{class:"opt pl",type:"button",onclick:()=>{setMe(p.id);party()}},av(p.id,36),p.name)))}$("#joinOr").hidden=!jl.length;$("#joinList").hidden=!jl.length;
+  const jl=P(),js=jl.map(p=>p.id+p.name).join()+crewLeft().map(c=>c.id);
+  if(js!==joinSig){joinSig=js;$("#joinList").replaceChildren(...jl.map(p=>h("button",{class:"opt pl",type:"button",onclick:()=>{setMe(p.id);party()}},av(p.id,36),p.name)),...crewLeft().map(c=>h("button",{class:"opt pl",type:"button",onclick:()=>crewJoin(c)},h("img",{src:PURL[c.e],alt:"",width:36,height:36,style:"object-fit:contain"}),c.name)))}
   const sg=S();
   if(tv&&sg.at&&sg.at!==tvAt){tvAt=sg.at;const to=(sg.game==="scene"&&SCENES[sg.sc]&&SCENES[sg.sc].tab)||"games";if(tab!==to){location.hash="#"+to;return render()}}
   if(tab==="games")seenAt=sg.at||0;
@@ -740,11 +747,12 @@ function quip(){
   return L[Math.floor(Date.now()/30000)%L.length];
 }
 const GUIDE={
-"scene:0":{need:"장바구니, 결제할 카드",steps:["장보기 팀은 마트에서 재료와 음료, 빨대, 종이컵 여섯 개를 삽니다.","육회를 포장해 옵니다.","다 사면 단톡방에 영수증 사진을 올려 주세요."]},
+"scene:0":{need:"결제할 카드, 복권 살 현금, 장바구니",steps:["육회를 6인분 포장합니다.","다이소에서 목록에 있는 것을 삽니다.","음료와 간식, 즉석복권을 삽니다. 복권은 현금으로 삽니다.","다 사면 단톡방에 영수증 사진을 올려 주세요."]},
+"scene:14":{need:"다연은 한정선 재료, 혜민은 기차나 버스표",steps:["다연은 집에서 만든 한정선 재료를 챙겨 옵니다.","혜민은 대전에서 출발하면 단톡방에 도착 시간을 남깁니다.","도착하면 폰으로 이 사이트에 들어와 자기 이름을 눌러 입장합니다."]},
 "scene:1":{need:"케이크 예약 정보",steps:["픽업 팀은 케이크를 찾아옵니다.","나머지는 12시 30분까지 도착합니다.","도착하면 폰으로 이 사이트에 들어와 자기 이름을 눌러 입장하세요."]},
 "scene:2":{need:"육회, 배달 음식",steps:["음식을 차리고 자리에 앉습니다.","건배하고 식사를 시작합니다.","먹기 시작하면 아래 버튼으로 시크릿 지령을 받습니다."]},
 "scene:3":{need:"각자 폰",steps:["폰 아래 메뉴에서 트리를 누릅니다.","장식을 고르고 트리를 눌러 답니다.","쪽지 걸기를 눌러, 뽑힌 한 명에게 또는 익명으로 모두에게 쪽지를 씁니다.","저녁에 장식 주인 맞히기를 하니, 뭘 달았는지 말하지 않습니다.","남의 장식을 떼면 1점을 내고 모두에게 알림이 갑니다."]},
-"scene:4":{need:"한정선 재료, 접시",steps:["화면의 점수 순서대로 한 명씩 기본 재료를 하나 고릅니다.","모두 고르면 각자 한 점을 만듭니다.","아래 버튼으로 히든 토핑을 뽑아, 꼴찌가 1등의 한 점에 올립니다.","가장 그럴듯한 한 점과 가장 의외인 조합을 손가락으로 뽑습니다."]},
+"scene:4":{need:"다연이 만들어 온 한정선 재료, 접시",steps:["화면의 점수 순서대로 한 명씩 기본 재료를 하나 고릅니다.","모두 고르면 각자 한 점을 만듭니다.","아래 버튼으로 히든 토핑을 뽑아, 꼴찌가 1등의 한 점에 올립니다.","가장 그럴듯한 한 점과 가장 의외인 조합을 손가락으로 뽑습니다."]},
 "scene:5":{need:"도착한 배달 봉투 세 개",steps:["봉투는 열지 않고 가운데에 모읍니다.","팀마다 30초씩 자기 봉투를 설명합니다. 거짓말해도 됩니다.","무게와 향만 확인하고, 점수 높은 팀부터 먹을 봉투를 고릅니다.","다 고르면 열어 보고, 팀 화면에서 제약을 공개합니다."],pts:"가장 탐난 봉투의 팀에게 점수 탭에서 2점씩"},
 "scene:6":{need:"케이크, 초, 접시",steps:["초를 켜고 사진부터 찍습니다.","케이크를 나눕니다.","먹으면서 아래 버튼으로 익명 질문을 시작합니다."]},
 "scene:7":{need:"각자 폰",steps:["폰 아래 메뉴에서 네 컷을 누릅니다.","영상 버튼을 누르고 8초쯤 찍으며 2초마다 포즈를 바꿉니다.","프레임을 고르고 파티 앨범에 걸기를 누릅니다.","걸린 사진은 이 화면에 뜹니다."]},
@@ -1084,7 +1092,7 @@ function drawStage(){
     k.push(foot(btn(s.phase==="r"?"다시 뽑기":cf.b,()=>setStage({game:s.game,phase:"r",n:uid(),who:cf.who&&ps.length?rnd(ps).id:"",m:rnd(cf.pool)}),"red")));
   }else if(s.game==="scene"){
     const sc=SCENES[s.sc]||SCENES[0];
-    k.push(mc(F(sc.mc)),h("div",{class:"big"},F(sc.t)),h("p",{class:"count",style:"font-size:20px"},sc.who),guideCard("scene:"+s.sc));
+    k.push(mc(F(sc.mc)),h("div",{class:"big"},F(sc.t)),h("p",{class:"count",style:"font-size:20px"},sc.who),sc.shop?shopList():null,guideCard("scene:"+s.sc));
     if(sc.rank&&ps.length)k.push(h("ol",{class:"order card"},[...ps].sort((a,b)=>(b.score||0)-(a.score||0)).map(p=>h("li",{},p.name+" "+(p.score||0)+"점"))));
     k.push(h("div",{class:"ctl"},sc.tab?h("a",{class:"btn red",href:"#"+sc.tab},sc.tabL):null,sc.next?btn(sc.next[1],()=>run(sc.next[0]),"red"):nxBtn,h("a",{class:"btn lnk",href:"#plan"},"진행표 보기")));
   }else if(s.game==="anon"){
@@ -1221,7 +1229,7 @@ CATS.push(["옛 카드",Object.keys(VP)],["입체",Object.keys(FP)],["손그림"
 async function partImg(n){let im=PIMG[n];if(!im){im=new Image();im.src=PURL[n];PIMG[n]=im}if(!im.complete||!im.naturalWidth){try{await im.decode()}catch(e){}}return im}
 const catChips=(cur,fn)=>CATS.map(([nm0],i)=>h("button",{class:"swatch"+(i===cur?" on":""),type:"button",style:"flex:none",onclick:()=>fn(i)},nm0));
 let partCat=0,stkCat=0;
-const ICON={"scene:0":"d09","scene:1":"e16","scene:2":"e06","scene:11":"d16","game:secret":"a08","game:rest":"d06","scene:3":"e01","scene:4":"e14","game:topping":"e18","game:balance":"c16","game:minor":"d11","scene:10":"c07","game:dance":"b20","game:teams":"a19","game:bet":"d08","game:ppu":"b03","game:taste":"e12","game:pick":"a11","game:quiz":"a14","game:chosung":"a15","game:liar":"d14","game:allin":"b07","scene:5":"a04","game:whose":"b02","scene:6":"e20","game:anon":"a01","scene:7":"a03","game:shutter":"b05","game:clause":"a10","game:auction":"c03","game:mission":"b09","scene:8":"d17","settle":"a08","scene:9":"b11","game:order":"a13","game:we":"c08","scene:12":"a06","scene:13":"b16"};
+const ICON={"scene:0":"d09","scene:1":"e16","scene:2":"e06","scene:11":"d16","game:secret":"a08","game:rest":"d06","scene:3":"e01","scene:4":"e14","game:topping":"e18","game:balance":"c16","game:minor":"d11","scene:10":"c07","game:dance":"b20","game:teams":"a19","game:bet":"d08","game:ppu":"b03","game:taste":"e12","game:pick":"a11","game:quiz":"a14","game:chosung":"a15","game:liar":"d14","game:allin":"b07","scene:5":"a04","game:whose":"b02","scene:6":"e20","game:anon":"a01","scene:7":"a03","game:shutter":"b05","game:clause":"a10","game:auction":"c03","game:mission":"b09","scene:8":"d17","settle":"a08","scene:9":"b11","game:order":"a13","game:we":"c08","scene:12":"a06","scene:13":"b16","scene:14":"b07"};
 const BLK=["a04","e06","d08","b20","e16","b05"];
 const hsh=t=>{let x=7;for(const c of String(t))x=(x*31+c.charCodeAt(0))>>>0;return x};
 const avId=id=>{const q=C.players[id];return q&&ST[q.e]?q.e:FACES[hsh(id)%FACES.length]},av=(id,px)=>h("img",{src:PURL[avId(id)],alt:"",width:px,height:px,class:"av",style:"object-fit:contain;flex:none"});
@@ -1703,26 +1711,28 @@ const LOT={zero:["꽝","다음 기회에"],p1:["1점","소소하게 챙겼어요
 const ODDS=[["zero",28],["p1",18],["p2",16],["p3",12],["p5",6],["steal",8],["dbl",4],["real",8]],TCOST=2,TMAX=5,RPRICE=1000;
 const won=n=>Math.round(n).toLocaleString("ko-KR")+"원",pot=()=>({fee:0,real:0,...(C.stage.pot||{})}),tix=()=>Object.entries(C.tix).map(([id,t])=>({id,...t}));
 const realWon=pid=>tix().filter(t=>t.s&&t.got==="real"&&(!pid||t.pid===pid)).length;
+// 진짜 복권이 인원수보다 많거나 같으면 한 장씩은 보장하고, 남는 장수만 상품으로 건다
+const realEach=()=>{const n=P().length;return n&&pot().real>=n?1:0},realFree=()=>pot().real-(realEach()?P().length:0);
 let potOpen=null,potSig="",potArm=0,scr=null;
 // 점수 비율대로 100원 단위로 나누고, 남는 돈은 1등에게. 안 나온 진짜 복권은 순위대로 한 장씩
 function split(){
   const p=pot();if(p.done)return p.done;const ps=P().sort((a,b)=>(b.score||0)-(a.score||0)),net=Math.max(0,p.fee*ps.length-p.real*RPRICE),pts=ps.map(q=>Math.max(0,q.score||0)),sum=pts.reduce((a,b)=>a+b,0);
   const m=ps.map((q,i)=>Math.floor(net*(sum?pts[i]/sum:1/ps.length)/100)*100);if(m.length)m[0]+=net-m.reduce((a,b)=>a+b,0);
-  const left=Math.max(0,p.real-realWon());return ps.map((q,i)=>({pid:q.id,name:q.name,sc:q.score||0,m:m[i],r:realWon(q.id)+(ps.length?Math.floor(left/ps.length)+(i<left%ps.length?1:0):0)}));
+  const each=realEach(),left=Math.max(0,realFree()-realWon());return ps.map((q,i)=>({pid:q.id,name:q.name,sc:q.score||0,m:m[i],r:each+realWon(q.id)+(ps.length?Math.floor(left/ps.length)+(i<left%ps.length?1:0):0)}));
 }
 function newTix(pid){let r=Math.random()*ODDS.reduce((a,o)=>a+o[1],0),k="zero";for(const[o,w]of ODDS){if((r-=w)<0){k=o;break}}put("tix",uid(),{pid,k,at:Date.now(),s:0})}
 function potDrop(){
   const id=Object.keys(C.tix).filter(i=>C.tix[i].pid===me&&!C.tix[i].s).sort((a,b)=>C.tix[a].at-C.tix[b].at)[0];if(!id)return;scratch(id)}
 function reveal2(id){
   const t=C.tix[id];if(!t||t.s)return t&&t.got;let k=t.k;const mine=C.players[me],top=P().filter(q=>q.id!==me).sort((a,b)=>(b.score||0)-(a.score||0))[0];
-  if(k==="real"&&realWon()>=pot().real)k="p3";if(k==="steal"&&(!top||(top.score||0)<2))k="p2";
+  if(k==="real"&&realWon()>=realFree())k="p3";if(k==="steal"&&(!top||(top.score||0)<2))k="p2";
   put("tix",id,{...t,s:1,got:k});
   if(LOT[k][2])addScore(me,LOT[k][2]);else if(k==="steal"){addScore(top.id,-2);addScore(me,2)}else if(k==="dbl")addScore(me,Math.min(10,Math.max(1,(mine&&mine.score)||0)));
   if(k==="real"||k==="dbl"||k==="steal"||k==="p5")put("stage","feed",{t:nm(me)+" 님이 복권에서 "+LOT[k][0]+"!",at:Date.now()});return k;
 }
 function scratch(id){
   const t=C.tix[id];if(!t||t.pid!==me)return;let k=t.k;
-  const top=P().filter(q=>q.id!==me).sort((a,b)=>(b.score||0)-(a.score||0))[0];if(k==="real"&&realWon()>=pot().real)k="p3";if(k==="steal"&&(!top||(top.score||0)<2))k="p2";
+  const top=P().filter(q=>q.id!==me).sort((a,b)=>(b.score||0)-(a.score||0))[0];if(k==="real"&&realWon()>=realFree())k="p3";if(k==="steal"&&(!top||(top.score||0)<2))k="p2";
   const res=h("div",{class:"r",role:"status"},h("b",{},LOT[k][0]),h("span",{},LOT[k][1])),cv=h("canvas",{width:640,height:400,"aria-label":"문질러서 긁는 복권"}),card=h("div",{class:"tk"},res,cv),x=cv.getContext("2d");res.style.visibility="hidden";
   const g=x.createLinearGradient(0,0,640,400);[["0","#a9813c"],["0.3","#ecd49a"],["0.55","#b98f45"],["0.8","#f0dca6"],["1","#a07632"]].forEach(([o,c])=>g.addColorStop(+o,c));x.fillStyle=g;x.fillRect(0,0,640,400);x.strokeStyle="rgba(80,45,10,.35)";x.lineWidth=2;x.strokeRect(18,18,604,364);x.fillStyle="#5a3510";x.textAlign="center";x.font="700 44px 'Gowun Batang',serif";x.fillText("크리스마스 복권",320,196);x.font="26px 'Gowun Dodum',sans-serif";x.fillText("손가락으로 문질러 주세요",320,246);x.globalCompositeOperation="destination-out";x.lineCap=x.lineJoin="round";x.lineWidth=74;
   const after=h("div",{class:"row",style:"justify-content:center;min-height:54px;margin-top:8px"}),seen=new Set();let on=false,done=false,last=null;
@@ -1739,7 +1749,7 @@ function drawPot(){
   if(p.fee||p.real){
     if(p.fee)k.push(h("div",{class:"tot"},won(total)),h("p",{class:"mute",style:"margin:0"},won(p.fee)+"씩 "+ps.length+"명"+(p.real?", 즉석복권 "+p.real+"장 값 "+won(p.real*RPRICE)+"은 여기서 빼요":"")));
     if(p.fee&&p.real*RPRICE>total)k.push(h("p",{style:"margin:6px 0;color:var(--red)"},"복권 값이 판돈보다 커요. 장수를 줄여 주세요."));
-    k.push(h("p",{style:"margin:14px 0 0"},p.done?"정산이 끝났어요. 이대로 나누면 돼요.":"지금 끝나면 이렇게 나눠요."),h("div",{class:"cut"},rows.map(r=>h("div",{},h("span",{class:"w"},r.name," ",h("small",{},r.sc+"점")),r.r?h("small",{},"즉석복권 "+r.r+"장"):null,p.fee?h("span",{class:"m"},won(r.m)):null))));
+    if(p.real)k.push(h("p",{class:"mute",style:"margin:6px 0 0"},realEach()?"즉석복권은 모두 한 장씩 받고, "+(realFree()?"남는 "+realFree()+"장이 상품이에요.":"상품으로 걸 여분은 없어요."):"즉석복권이 인원수보다 적어서 전부 상품으로 나가요."));k.push(h("p",{style:"margin:14px 0 0"},p.done?"정산이 끝났어요. 이대로 나누면 돼요.":"지금 끝나면 이렇게 나눠요."),h("div",{class:"cut"},rows.map(r=>h("div",{},h("span",{class:"w"},r.name," ",h("small",{},r.sc+"점")),r.r?h("small",{},"즉석복권 "+r.r+"장"):null,p.fee?h("span",{class:"m"},won(r.m)):null))));
   }else k.push(h("p",{class:"mute",style:"margin:6px 0"},"참가비를 정하면 오늘 딴 점수만큼 돈을 나눠 줘요. 사이트 안 복권을 긁으면 점수가 바뀌고, 진짜 즉석복권도 나와요."));
   if(can()&&!p.done){
     if(un)k.push(btn("내 복권 긁기 ("+un+"장)",potDrop,"red"));
@@ -1889,11 +1899,11 @@ function vowBoard(){
   const txt=["2027년, 우리가 하기로 한 것",""].concat(...ids.map(id=>[who(id),...ABF.filter(f=>f[4]&&C.about[id][f[0]]).map(f=>"  "+f[1]+": "+C.about[id][f[0]]),""])).join("\n");
   modal(h("h3",{style:"font-size:25px"},"2027 다짐판"),h("p",{class:"mute",style:"margin:4px 0"},"내년 크리스마스에 다시 열어서 확인해요."),h("ul",{class:"shh"},ids.map(id=>h("li",{},h("b",{},who(id)),ABF.filter(f=>f[4]&&C.about[id][f[0]]).map(f=>h("div",{},h("span",{class:"mute"},f[1]+": "),C.about[id][f[0]]))))),btn("글로 복사해서 단톡방에 남기기",()=>navigator.clipboard.writeText(txt).then(()=>toast("복사했어요")).catch(()=>modal(h("pre",{style:"white-space:pre-wrap;font:inherit;margin:0"},txt))),"red"));
 }
-let ptSig="";let moodSel=null;
+let ptSig="";let moodSel=null,shopOpen=false;
 function drawPlanTop(){
-  const id=abMe(),ids=abIds(),n=id?abN(id):0,sig=[id,n,ids.length,P().length,tv,!!C.stage.vow,moodSel].join();if(sig===ptSig)return;ptSig=sig;
+  const id=abMe(),ids=abIds(),n=id?abN(id):0,sig=[id,n,ids.length,P().length,tv,!!C.stage.vow,moodSel,shopOpen,Object.keys(C.stage).filter(k=>k.startsWith("shop_"))].join();if(sig===ptSig)return;ptSig=sig;
   $("#planTop").replaceChildren(h("div",{class:"card"},h("h3",{},"나를 적는 칸"),h("p",{class:"mute",style:"margin:0 0 10px"},"나에 대한 것과 2027년 다짐을 적어 두면, 저녁에 \"이거 누구게\" 퀴즈로 나와요. "+(ids.length?"지금 "+ids.length+"명이 적었어요.":"아직 아무도 안 적었어요.")),tv?null:btn(n?"내 칸 고치기 ("+n+"/"+ABF.length+")":"적으러 가기",aboutForm,"red"),C.stage.vow||ids.length>1&&tv===false?btn(C.stage.vow?"2027 다짐판 보기":"파티 끝에 다짐판 열기",vowBoard,"lnk"):null),
-    h("div",{class:"card"},h("h3",{},"오늘 말하면 안 되는 것"),h("p",{class:"mute",style:"margin:0 0 10px"},"트리 장식, 나를 적는 칸, 지령, 금지어, 팀 제약, 선물. 다 나중에 맞히는 게임에 쓰여요."),btn("왜 비밀인지 보기",shhModal,"ghost")),moodCard());
+    h("div",{class:"card"},h("h3",{},"오늘 말하면 안 되는 것"),h("p",{class:"mute",style:"margin:0 0 10px"},"트리 장식, 나를 적는 칸, 지령, 금지어, 팀 제약, 선물. 다 나중에 맞히는 게임에 쓰여요."),btn("왜 비밀인지 보기",shhModal,"ghost")),h("div",{class:"card"},h("h3",{},"장보기 목록"),h("p",{class:"mute",style:"margin:0 0 10px"},"효정과 윤기가 10시 30분에 먼저 움직여요. "+shopN()[1]+"개 중 "+shopN()[0]+"개 샀어요."),shopOpen?shopList():null,btn(shopOpen?"목록 접기":"목록 보고 체크하기",()=>{shopOpen=!shopOpen;render()},"ghost")),moodCard());
 }
 
 /* ===== 우리 퀴즈 ===== */
@@ -1981,6 +1991,18 @@ function drawSecret(s,k,ps,act,r,foot,gk){
     k.push(foot());
   }
 }
+
+
+/* ===== 오늘 오는 친구들과 장보기 목록 ===== */
+const CREW=[["다연","d04"],["승은","d05"],["효정","d11"],["도예","d08"],["윤기","d01"],["혜민","d09"]].map(([n,e],i)=>({id:"crew"+i,name:n,e}));
+const crewLeft=()=>CREW.filter(c=>!C.players[c.id]&&!P().some(p=>p.name===c.name));
+function crewJoin(c){if(fbBase&&!loaded)return toast("연결하는 중이에요. 잠깐만 기다렸다가 다시 눌러 주세요.");if(!C.players[c.id])put("players",c.id,{name:c.name,e:ST[c.e]?c.e:FACES[0],score:0,at:Date.now()});setMe(c.id);party()}
+const SHOP=[["육회집",["육회 6인분 포장"]],
+["다이소",["종이컵 한 줄 (시음, 뿌 타이밍, 내기)","빨대 여섯 개 넘게","네임펜 (컵에 번호 쓰기)","앞접시, 젓가락, 집게","냅킨이나 휴지","케이크 초와 라이터","쓰레기봉투"]],
+["마트나 편의점",["음료 두세 가지","레몬즙이나 홍초 (포커페이스 시음)","히든 토핑 서너 가지 (치즈, 크래커, 김 가루)","귤과 납작한 과자 (조용한 내기)"]],
+["복권 판매점",["즉석복권 1,000원짜리 (추천 9장)","긁을 동전"]]];
+const shopKey=(g,i)=>"shop_"+g+"_"+i,shopN=()=>{let a=0,b=0;SHOP.forEach((s,g)=>s[1].forEach((_,i)=>{b++;if(C.stage[shopKey(g,i)])a++}));return[a,b]};
+function shopList(){return h("div",{class:"shop"},SHOP.map(([t,L],g)=>h("div",{},h("h4",{},t),L.map((x,i)=>{const on=C.stage[shopKey(g,i)];return h("button",{type:"button",class:on?"on":"","aria-pressed":on?"true":"false",onclick:()=>{if(tv)return;on?del("stage",shopKey(g,i)):put("stage",shopKey(g,i),{at:Date.now()})}},h("i",{}),h("span",{},x))}))))}
 
 // 입장, 사람 바꾸기
 function drawFaces(){$("#emoPick").replaceChildren(...FACES.map(e=>h("button",{class:"emo"+(e===face?" on":""),type:"button","aria-label":PNAME[e],onclick:()=>{face=e;drawFaces()}},h("img",{src:A("st/"+e+".webp"),alt:"",width:40,height:40,style:"object-fit:contain"}))))}
