@@ -598,6 +598,10 @@ main{padding-top:12px!important}
 @media(min-width:900px){body[data-tab=tree].tv main{display:block!important}.tv #view-tree .wrap{max-width:none;grid-template-columns:520px minmax(0,1fr)!important;align-items:start}body[data-tab=tree].tv #seg{margin:0 0 14px}.tv #view-board{max-width:none}.tv #feed{display:block;columns:3;column-gap:16px}.tv .post{break-inside:avoid;margin-bottom:16px}.tv .fdh{display:none}}
 .tv #view-tree .row{display:none!important}
 .tv #view-booth .wrap>*{min-width:0}
+.tmgo{appearance:none;width:100%;display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;background:#fffdf6;border:1px solid #d6b36c;border-radius:12px;padding:10px 14px;margin:0 0 16px;color:var(--ink);font:inherit;cursor:pointer}.tmgo img{width:44px;height:44px;object-fit:contain}.tmgo b{font:700 20px var(--disp);display:block}.tmgo small{font-size:14px;color:var(--mute);word-break:keep-all}.tmgo em{font:700 15px "Gowun Dodum",sans-serif;color:var(--red)}
+.tms{display:grid;gap:12px;margin:14px 0}.tm{background:#fffdf6;border:1px solid #d6b36c;border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;text-align:left}.tm.mine{background:#f7e2ae;border-color:#a87c33}.tmi{width:42px!important;height:42px!important;object-fit:contain;grid-row:1/3}.tm>b{font:700 16px "Gowun Dodum",sans-serif;color:var(--red)}.tmm{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 16px}.tmm span{display:inline-flex;align-items:center;gap:6px}.tmm i{width:32px;height:32px;background:center/contain no-repeat;flex:none}.tmm u{font:700 26px/1.3 var(--disp);text-decoration:none;white-space:nowrap}.roll .tmm u{opacity:.55}.tmp{appearance:none;grid-column:3;grid-row:1/3;border:1px solid #cdb078;background:none;border-radius:10px;color:var(--ink);font:14px/1.3 "Gowun Dodum",sans-serif;min-height:46px;width:62px;padding:4px;cursor:pointer;word-break:keep-all}
+.tmw{margin-top:18px;border-top:1px solid #e4d5b2;padding-top:12px;text-align:center}.tmw p{margin:0 0 8px;font-size:15px}.tmw .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.tmw .ch{appearance:none;min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid #cdb078;background:#fff;color:#a08d78;font:700 17px var(--disp);cursor:pointer;text-decoration:line-through}.tmw .ch.on{background:var(--red);border-color:var(--red);color:#fff;text-decoration:none}
+.tv .tms{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin:40px 0}.tv .tm{grid-template-columns:1fr;justify-items:center;text-align:center;padding:30px 16px;gap:12px}.tv .tmi{width:110px!important;height:110px!important;grid-row:auto}.tv .tm>b{font-size:26px}.tv .tmm{grid-column:1;flex-direction:column;gap:12px}.tv .tmm u{font-size:52px}.tv .tmm i{width:58px;height:58px}
 </style>
 <div id="ed" hidden role="region" aria-label="네 컷 꾸미기" data-tool="frame">
   <div class="edtop">
@@ -696,7 +700,7 @@ const QUIZ=[{q:"산타의 썰매를 끄는 순록은 루돌프까지 모두 몇 
 const CHOS=["루돌프","산타클로스","눈사람","징글벨","선물상자","크리스마스트리","굴뚝","썰매","케이크","군고구마","붕어빵","호두까기인형","핫초코","벽난로","눈싸움","손난로","목도리","크리스마스이브","고요한밤","양말","종소리","스케이트"];
 const LIAR=[["겨울 음식",["붕어빵","군고구마","호빵","어묵","핫초코","귤"]],["크리스마스",["산타","루돌프","트리","선물","캐럴","눈사람"]],["겨울 놀이",["스키","눈싸움","스케이트","썰매","보드게임","노래방"]],["연말 모임",["송년회","마니또","건배사","단체사진","막차","회비"]],["따뜻한 것",["전기장판","핫팩","목도리","온천","벽난로","패딩"]]];
 const MISSION=["캐럴 한 소절 진심으로 부르기","산타 성대모사로 올해 소감 말하기","오른쪽 사람 칭찬 세 가지 하기","루돌프 흉내 내며 한 바퀴 돌기","1분 동안 말끝마다 '호호호' 붙이기","올해 가장 민망했던 순간 고백하기","지목한 사람과 하트 포즈로 사진 찍기","다음 게임 끝날 때까지 존댓말만 쓰기","애교 3종 세트 보여주기","사진첩 맨 위 사진 공개하기","눈 감고 한 발로 10초 버티기","왼쪽 사람에게 새해 덕담 30초","가장 자신 있는 개인기 하나","모두에게 음료 따라주기","아이돌 엔딩 포즈 5초","올해의 나에게 진지하게 한마디","옆 사람과 캐럴 댄스 10초","지금 기분을 몸으로만 표현하기"];
-const GAMES=[["whose","","누가 달았게","장식의 한 줄 주인 맞히기"],["allin","","올인 퀴즈쇼","점수 걸고 맞히기"],["auction","","비밀 경매","몰래 점수 걸기, 겹치면 꽝"],["minor","","눈치 게임","적은 쪽이 이겨요"],["balance","","밸런스 게임","둘 중 하나, 폰으로 고르기"],["pick","","지목 게임","제일 그럴 것 같은 사람은?"],["anon","","익명 질문","내 표 수까지 맞히기"],["quiz","","크리스마스 퀴즈","맞히면 저절로 1점"],["chosung","","초성 퀴즈","먼저 외치는 사람이 임자"],["liar","","라이어 게임","한 명만 제시어를 몰라요"],["dance","","라이어 댄스","한 명만 다른 노래"],["bet","","조용한 내기","누워서 성공, 실패 걸기"],["ppu","","뿌 타이밍","가짜 신호에 속지 않기"],["shutter","","암전 셔터","번쩍할 때 안 찍히기"],["taste","","포커페이스 시음","이변의 컵 찾기"],["teams","","2:2:2 비밀 배달","팀과 주문 제약 뽑기"],["we","","우리 퀴즈","우리가 적은 말로 내요"],["secret","","시크릿 지령","들키지 않고 해내기"],["mission","","미션 룰렛","걸리면 해야 해요"],["clause","","뒤집기 카드","판을 뒤집는 카드"],["topping","","히든 토핑","꼴찌가 1등에게"],["rest","","누워서 한 문제","움직이기 어려울 때"],["order","","순서 뽑기","선물 교환, 발표 순서"]];
+const GAMES=[["split","","랜덤 팀 짜기","2:2:2로 나누기"],["whose","","누가 달았게","장식의 한 줄 주인 맞히기"],["allin","","올인 퀴즈쇼","점수 걸고 맞히기"],["auction","","비밀 경매","몰래 점수 걸기, 겹치면 꽝"],["minor","","눈치 게임","적은 쪽이 이겨요"],["balance","","밸런스 게임","둘 중 하나, 폰으로 고르기"],["pick","","지목 게임","제일 그럴 것 같은 사람은?"],["anon","","익명 질문","내 표 수까지 맞히기"],["quiz","","크리스마스 퀴즈","맞히면 저절로 1점"],["chosung","","초성 퀴즈","먼저 외치는 사람이 임자"],["liar","","라이어 게임","한 명만 제시어를 몰라요"],["dance","","라이어 댄스","한 명만 다른 노래"],["bet","","조용한 내기","누워서 성공, 실패 걸기"],["ppu","","뿌 타이밍","가짜 신호에 속지 않기"],["shutter","","암전 셔터","번쩍할 때 안 찍히기"],["taste","","포커페이스 시음","이변의 컵 찾기"],["teams","","2:2:2 비밀 배달","팀과 주문 제약 뽑기"],["we","","우리 퀴즈","우리가 적은 말로 내요"],["secret","","시크릿 지령","들키지 않고 해내기"],["mission","","미션 룰렛","걸리면 해야 해요"],["clause","","뒤집기 카드","판을 뒤집는 카드"],["topping","","히든 토핑","꼴찌가 1등에게"],["rest","","누워서 한 문제","움직이기 어려울 때"],["order","","순서 뽑기","선물 교환, 발표 순서"]];
 const ORN=["vr","vb","vg","vn","tb","cb","gg","pl","br","bg","ht","st","sf","bl","cd","hl","cn","pc"];
 const LST=[["vr","빨강 벨벳"],["vg","초록 벨벳"],["tt","타탄 체크"],["cc","지팡이 사탕"],["fr","크림 퍼"],["gd","골드"]];
 const TREEQ=["산타가 내 올해를 감사한다면 가장 먼저 걸릴 일은?","루돌프 코가 빨간 진짜 이유는?","산타에게 보내는 항의 편지의 첫 줄은?","올해 받은 것 중 '마음만 받을게'였던 선물은?","굴뚝 없는 우리 집에 산타가 들어올 방법은?","크리스마스에 제일 받기 싫은 연락은?","트리 밑에 딱 하나만 놓을 수 있다면?","올해 착한 일 장부에 겨우 적을 수 있는 한 줄은?","산타가 실직하면 추천해 줄 직업은?","혼자 집에 남겨지면 제일 먼저 할 일은?","크리스마스의 나를 음식으로 치면?","스물여섯 크리스마스에 붙일 영화 제목은?","내년 크리스마스의 나에게 미리 사과할 일은?","오늘 이 방에서 일어날 것 같은 사건 하나는?","산타 썰매에 몰래 타면 내리고 싶은 곳은?","올해 내 통장이 받은 가장 큰 충격은?","케이크 마지막 조각을 차지하는 나만의 방법은?","오늘 찍힌 사진 중 지워 달라고 할 것 같은 건?","눈사람에게 내 물건 하나를 준다면?","올해를 환불할 수 있다면 사유란에 쓸 말은?","산타 면접에서 내 장점으로 말할 것은?","내 올해를 요약한 뉴스 헤드라인은?"];
@@ -886,7 +890,7 @@ function planItem(a){for(const b of PLAN)for(const it of b.items)if(it[0]===a)re
 function curBlock(){const d=new Date(),hr=d.getHours()+d.getMinutes()/60;let c=0;PLAN.forEach((b,i)=>{if(hr>=b.a)c=i});return c}
 function nextItem(){const done=C.stage.done||{},cb=curBlock();for(let i=cb;i<PLAN.length;i++)for(const it of PLAN[i].items)if(!done[it[0]]&&it[0]!=="sheet")return it;return null}
 function run(a){
-  if(a==="sheet")return sheet();if(a==="vow")return vowBoard();if(a==="about")return aboutForm();if(a==="album"){goTab("board");return}
+  if(a==="sheet")return sheet();if(a==="vow")return vowBoard();if(a==="about")return aboutForm();if(a==="game:split")return tmOpen();if(a==="album"){goTab("board");return}
   put("stage","done",{...(C.stage.done||{}),[a]:Date.now()});
   if(a==="settle")setStage({game:"secret",phase:"r",n:uid()});
   else if(a.startsWith("scene:")){clearVotes();setStage({game:"scene",sc:+a.slice(6),phase:"q",n:uid()})}
@@ -1070,7 +1074,33 @@ const btn=(t,fn,cls)=>h("button",{class:"btn "+(cls||""),type:"button",onclick:f
 function setStage(s){put("stage","main",{...s,at:Date.now()})}
 function clearVotes(){for(const[id,v]of Object.entries(C.votes))if(v.n===S().n||!S().n)del("votes",id)}
 function liarSetup(g){const liar=rnd(P()).id;if(g==="dance"){const[a,b]=rnd(DANCE);return{cat:"라이어 댄스",word:a,odd:b,liar}}const[cat,ws]=rnd(LIAR);return{cat,word:rnd(ws),liar}}
-const SOLO=["quiz","chosung","balance","rest","clause","topping","ppu","shutter","taste","secret","teams"];
+/* ===== 랜덤 팀 짜기 2:2:2. 아직 입장 안 한 친구도 들어간다 ===== */
+const tmPool=()=>{const ps=P(),A=CREW.map(c=>{const p=ps.find(q=>q.name===c.name);return{id:p?p.id:c.id,name:c.name,e:p?avId(p.id):c.e,on:true}});for(const p of ps)if(!CREW.some(c=>c.name===p.name))A.push({id:p.id,name:p.name,e:avId(p.id),on:false});return A};
+const tmDoc=()=>C.stage.pairs||{},tmOn=x=>{const o=tmDoc().on||{};return x.name in o?!!o[x.name]:x.on};
+const tmName=id=>C.players[id]?C.players[id].name:(CREW.find(c=>c.id===id)||{name:"?"}).name;
+const tmTeams=()=>Object.keys(tmDoc().t||{}).sort().map(k=>tmDoc().t[k]);
+const TMN=[["푸들 팀","d17"],["별 팀","b15"],["트리 팀","e01"],["리본 팀","c01"],["사슴 팀","d06"],["기차 팀","b07"]];
+// 두 명씩, 홀수면 한 팀만 세 명. 방금 팀과 똑같이 나오면 다시 섞는다
+function tmDeal(ids,old){const n=Math.max(2,Math.floor(ids.length/2)),sg=t=>t.map(a=>[...a].sort().join("+")).sort().join("|"),was=sg(old||[]);let t;for(let i=0;i<20;i++){t=[...Array(n)].map(()=>[]);shuffle(ids).forEach((id,j)=>t[j%n].push(id));if(ids.length<4||sg(t)!==was)break}return t}
+const tmObj=t=>Object.fromEntries(t.map((a,i)=>["t"+i,a]));
+let tmSeen=null,tmEnd=0,tmIv=0;
+function tmPick(){const ids=tmPool().filter(tmOn).map(x=>x.id);if(ids.length<3)return toast("세 명 이상 골라 주세요.");put("stage","pairs",{...tmDoc(),t:tmObj(tmDeal(ids,tmTeams())),n:uid(),at:Date.now()})}
+function tmOpen(){startGame("split");if(!tv)goTab("games")}
+function tmDraw(){
+  const d=tmDoc(),T=tmTeams(),pool=tmPool(),on=pool.filter(tmOn),n=d.n||"";
+  // 새로 뽑히면 모든 화면에서 이름이 돌아가다가 멈춘다
+  if(n!==tmSeen){const first=tmSeen===null&&Date.now()-(d.at||0)>8000;tmSeen=n;if(n&&!first&&!matchMedia("(prefers-reduced-motion:reduce)").matches){tmEnd=Date.now()+1800;setTimeout(()=>{render();party()},1820)}}
+  const roll=Date.now()<tmEnd,out=[];
+  if(T.length){
+    out.push(h("div",{class:"tms"+(roll?" roll":"")},T.map((a,i)=>h("div",{class:"tm"+(!roll&&can()&&!tv&&a.includes(me)?" mine":"")},h("img",{class:"tmi",src:PURL[TMN[i%6][1]],alt:""}),h("b",{},TMN[i%6][0]),h("div",{class:"tmm"},a.map(id=>h("span",{},h("i",{style:"background-image:url("+PURL[(pool.find(x=>x.id===id)||{e:"d01"}).e]+")"}),h("u",{},roll?rnd(on).name:tmName(id))))),
+      roll||tv?null:h("button",{type:"button",class:"tmp",onclick:()=>{const q=a.filter(id=>C.players[id]);if(!q.length)return toast("아직 입장 전이라 점수를 못 줘요.");q.forEach(id=>addScore(id,1));toast(q.map(tmName).join(", ")+" 1점씩!")}},"이긴 팀 +1점")))));
+    clearInterval(tmIv);if(roll)tmIv=setInterval(()=>{const u=document.querySelectorAll(".tms.roll u");if(!u.length||Date.now()>tmEnd)return clearInterval(tmIv);u.forEach(e=>e.textContent=rnd(on).name)},90);
+  }else out.push(h("p",{class:"count"},"누르면 "+on.length+"명을 두 명씩 나눠요."));
+  if(!tv&&!roll)out.push(h("div",{class:"ctl"},btn(T.length?"다시 뽑기":"팀 뽑기",tmPick,"red")),h("div",{class:"tmw"},h("p",{class:"mute"},"같이 하는 사람 "+on.length+"명. 이름을 누르면 빼거나 넣어요."),h("div",{class:"chips"},pool.map(x=>{const o=tmOn(x);return h("button",{type:"button",class:"ch"+(o?" on":""),"aria-pressed":o?"true":"false",onclick:()=>put("stage","pairs",{...tmDoc(),on:{...(tmDoc().on||{}),[x.name]:!o}})},x.name)}))));
+  return out;
+}
+const tmCard=()=>{const T=tmTeams();return h("button",{type:"button",class:"tmgo",onclick:tmOpen},h("img",{src:PURL.a19,alt:""}),h("span",{},h("b",{},"랜덤 팀 짜기"),h("small",{},T.length?T.map(a=>a.map(tmName).join(", ")).join(" / "):"2:2:2로 나눠요")),h("em",{},T.length?"보기":"뽑기"))};
+const SOLO=["split","quiz","chosung","balance","rest","clause","topping","ppu","shutter","taste","secret","teams"];
 function startGame(g){
   const ps=P();
   if(ps.length<2&&!SOLO.includes(g))return toast("두 명 이상 입장해야 해요.");
@@ -1128,7 +1158,7 @@ function drawStage(){
   const optBtn=(key,label)=>h("button",{class:"opt"+(my&&my.v===key?" mine":""),type:"button",disabled:!act,onclick:()=>vote(key)},label);
   if(!s.game){
     const d=new Date(),clock=(d.getHours()<12?"오전 ":"오후 ")+((d.getHours()+11)%12+1)+"시 "+String(d.getMinutes()).padStart(2,"0")+"분",bl=PLAN[curBlock()];tick(30000);
-    k.push(tv&&nx?h("p",{class:"count"},clock+", 다음은 "+F(nx[2])):null,moodCard(),h("div",{class:"ctl"},btn(lobbyOpen?"목록 접기":"게임 전체 보기",()=>{lobbyOpen=!lobbyOpen;render()},"lnk")));
+    k.push(tv&&nx?h("p",{class:"count"},clock+", 다음은 "+F(nx[2])):null,tmCard(),moodCard(),h("div",{class:"ctl"},btn(lobbyOpen?"목록 접기":"게임 전체 보기",()=>{lobbyOpen=!lobbyOpen;render()},"lnk")));
     if(lobbyOpen)k.push(h("div",{class:"games"},GAMES.map(([id,e,t,d])=>h("button",{type:"button",onclick:()=>run("game:"+id)},h("span",{class:"e"},ico("game:"+id,e,54)),h("span",{class:"t"},t),h("span",{class:"d"},d)))));
   }else if(s.game==="intro"){
     const it=planItem(s.a)||[s.a,"","다음 순서",""],g=GUIDE[s.a];
@@ -1234,11 +1264,13 @@ function drawStage(){
     drawSecret(s,k,ps,act,r,foot,gk);
   }else if(s.game==="we"){
     drawWe(s,k,my,act,r,foot,optBtn);
+  }else if(s.game==="split"){
+    k.push(tv?mc(tmTeams().length?"팀이 정해졌어요. 짝을 확인해 주세요.":"랜덤으로 팀을 나눌게요. 폰에서 팀 뽑기를 눌러 주세요."):null,h("div",{class:"big"},"랜덤 팀 짜기"),...tmDraw(),foot());
   }else if(s.game==="teams"){
     const tm=C.stage.teams,has=!!(tm&&tm.t),keys=has?Object.keys(tm.t).sort():[],mine=has&&keys.find(x=>tm.t[x].includes(me));
-    const deal=()=>{const ids=shuffle(ps.map(p=>p.id)),t={},n=Math.max(1,Math.ceil(ids.length/2)),rr=shuffle([...ORDERS.keys()]),ru={};ids.forEach((id,i)=>{(t["t"+(i%n)]=t["t"+(i%n)]||[]).push(id)});Object.keys(t).forEach((x,i)=>ru[x]=rr[i%rr.length]);put("stage","teams",{t,r:ru,open:false,at:Date.now()});party()};
+    const deal=()=>{const t=tmObj(!has&&tmTeams().length?tmTeams():tmDeal(tmPool().filter(tmOn).map(x=>x.id),has?Object.values(tm.t):[])),rr=shuffle([...ORDERS.keys()]),ru={};Object.keys(t).forEach((x,i)=>ru[x]=rr[i%rr.length]);put("stage","teams",{t,r:ru,open:false,at:Date.now()});party()};
     k.push(mc(!has?"제비뽑기로 두 명씩 세 팀을 만들어요. 팀마다 비밀 주문 제약이 하나씩 주어져요.":tm.open?"제약을 공개합니다. 메뉴는 랜덤이지만, 배신의 기미는 꽤 규칙적이네요.":"팀이 정해졌어요. 각자 폰에서 우리 팀 제약을 확인하고, 다른 팀 몰래 주문하세요. 배달이 오면 봉투를 열지 않고 추리합니다."));
-    if(has)k.push(h("div",{class:"opts"},keys.map((x,i)=>h("div",{class:"opt"+(x===mine&&!tv?" mine":""),style:"cursor:default"},"ABC"[i]+"팀  "+tm.t[x].map(id=>C.players[id]?C.players[id].name:"?").join(", "),tm.open?h("small",{},ORDERS[tm.r[x]]):null))));
+    if(has)k.push(h("div",{class:"opts"},keys.map((x,i)=>h("div",{class:"opt"+(x===mine&&!tv?" mine":""),style:"cursor:default"},"ABCDEF"[i]+"팀  "+tm.t[x].map(tmName).join(", "),tm.open?h("small",{},ORDERS[tm.r[x]]):null))));
     else k.push(bigSt(ICON[gk],tv?170:120));
     if(has&&!tm.open&&act&&mine)k.push(h("div",{class:"ctl"},btn("우리 팀 제약 확인",()=>modal(bigSt("a19",90),h("div",{class:"note"},ORDERS[tm.r[mine]]),hush("봉투를 열 때까지 다른 팀에게 말하지 마세요. 배달 앱 화면도 숨겨 주세요.")),"")));
     k.push(foot(ps.length>=2?btn(has?"팀 다시 뽑기":"팀 뽑기",deal,has?"ghost":"red"):null,has&&!tm.open&&btn("제약 공개",()=>put("stage","teams",{...tm,open:true}))));
@@ -1320,7 +1352,7 @@ CATS.push(["옛 카드",Object.keys(VP)],["입체",Object.keys(FP)],["손그림"
 async function partImg(n){let im=PIMG[n];if(!im){im=new Image();im.src=PURL[n];PIMG[n]=im}if(!im.complete||!im.naturalWidth){try{await im.decode()}catch(e){}}return im}
 const catChips=(cur,fn)=>CATS.map(([nm0],i)=>h("button",{class:"swatch"+(i===cur?" on":""),type:"button",style:"flex:none",onclick:()=>fn(i)},nm0));
 let partCat=0,stkCat=0;
-const ICON={"scene:0":"d09","scene:1":"e16","scene:2":"e06","scene:11":"d16","game:secret":"a08","game:rest":"d06","scene:3":"e01","scene:4":"e14","game:topping":"e18","game:balance":"c16","game:minor":"d11","scene:10":"c07","game:dance":"b20","game:teams":"a19","game:bet":"d08","game:ppu":"b03","game:taste":"e12","game:pick":"a11","game:quiz":"a14","game:chosung":"a15","game:liar":"d14","game:allin":"b07","scene:5":"a04","game:whose":"b02","scene:6":"e20","game:anon":"a01","scene:7":"a03","game:shutter":"b05","game:clause":"a10","game:auction":"c03","game:mission":"b09","scene:8":"d17","settle":"a08","scene:9":"b11","game:order":"a13","game:we":"c08","scene:12":"a06","scene:13":"b16","scene:14":"b07","scene:15":"b15"};
+const ICON={"scene:0":"d09","scene:1":"e16","scene:2":"e06","scene:11":"d16","game:split":"a19","game:secret":"a08","game:rest":"d06","scene:3":"e01","scene:4":"e14","game:topping":"e18","game:balance":"c16","game:minor":"d11","scene:10":"c07","game:dance":"b20","game:teams":"a19","game:bet":"d08","game:ppu":"b03","game:taste":"e12","game:pick":"a11","game:quiz":"a14","game:chosung":"a15","game:liar":"d14","game:allin":"b07","scene:5":"a04","game:whose":"b02","scene:6":"e20","game:anon":"a01","scene:7":"a03","game:shutter":"b05","game:clause":"a10","game:auction":"c03","game:mission":"b09","scene:8":"d17","settle":"a08","scene:9":"b11","game:order":"a13","game:we":"c08","scene:12":"a06","scene:13":"b16","scene:14":"b07","scene:15":"b15"};
 const BLK=["a04","e06","d08","b20","e16","b05"];
 const hsh=t=>{let x=7;for(const c of String(t))x=(x*31+c.charCodeAt(0))>>>0;return x};
 const avId=id=>{const q=C.players[id];return q&&ST[q.e]?q.e:FACES[hsh(id)%FACES.length]},av=(id,px)=>h("img",{src:PURL[avId(id)],alt:"",width:px,height:px,class:"av",style:"object-fit:contain;flex:none"});
@@ -2273,7 +2305,7 @@ function drawHome(){
   $("#home").hidden=!!planSub;$("#shopV").hidden=planSub!=="shop";
   if(planSub==="shop")$("#shopV").replaceChildren(h("h2",{},"장보기 목록"),shopList());
   $("#home").replaceChildren(...[nx?h("div",{class:"card nx"},ico(nx[0],null,64),h("span",{},h("small",{},live?"지금 하는 중":"다음 할 일"),h("b",{},F(nx[2])),nx[3]?h("small",{},F(nx[3])):null),live?btn("같이 하기",()=>goTab("games"),"red"):btn("시작하기",()=>run(nx[0]),"red"),
-      h("span",{class:"sk"},live?btn("끝내고 다음으로",home,"lnk"):btn("건너뛰기",()=>put("stage","done",{...dn,[nx[0]]:Date.now()}),"lnk"),shop?btn("장보기 목록 "+shopN().join("/"),()=>{planSub="shop";render();scrollTo(0,0)},"lnk"):null,sec?btn("내 지령 보기",showMission,"lnk"):null)):null,
+      h("span",{class:"sk"},live?btn("끝내고 다음으로",home,"lnk"):btn("건너뛰기",()=>put("stage","done",{...dn,[nx[0]]:Date.now()}),"lnk"),shop?btn("장보기 목록 "+shopN().join("/"),()=>{planSub="shop";render();scrollTo(0,0)},"lnk"):null,sec?btn("내 지령 보기",showMission,"lnk"):null,btn("랜덤 팀 짜기",tmOpen,"lnk"))):null,
     ...PLAN.map((b,i)=>{const o=dayOpen[i]??i>=cur;return h("div",{class:"card blk2"+(i===cur?" cur":"")+(o?"":" shut")},h("button",{type:"button",class:"bh","aria-expanded":o?"true":"false",onclick:()=>{dayOpen[i]=!o;render()}},h("img",{src:PURL[BLK[i]],alt:""}),h("b",{},b.h),h("small",{},i===cur?"지금, "+b.t:b.t),h("i",{})),
       o?h("div",{class:"its"},b.items.map(it=>h("button",{type:"button",class:it[0]===live?"live":dn[it[0]]?"dn":"",onclick:()=>run(it[0])},ico(it[0],null,64),h("b",{},F(it[2])),h("small",{},it[0]===live?"지금 하는 중":dn[it[0]]?"했어요":F(it[3]||""))))):null)})].filter(Boolean));
 }
