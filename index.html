@@ -177,17 +177,22 @@ main,header,nav,#status{position:relative;z-index:1}
       <p id="treeProg" style="text-align:center;margin:10px 0;font:18px var(--disp)"></p>
       <button class="btn ghost" type="button" id="pickBtn" style="width:100%;justify-content:flex-start;gap:10px;margin-bottom:10px"><span id="pickPic" style="display:grid"></span><span id="pickName" style="flex:1;text-align:left"></span><span class="mute">바꾸기</span></button>
       <p class="mute hint" style="text-align:center">트리를 누르면 장식을 달 수 있어요</p>
+      <div class="row"><button class="btn red" type="button" id="writeBtn" style="flex:1">쪽지 걸기</button><button class="btn ghost" type="button" id="inboxBtn">내 쪽지</button></div>
+    </div>
+    <div class="card">
+      <h3>익명 쪽지</h3>
+      <div class="feed" id="treeFeed"></div>
+      <h3>장식에 적힌 한 줄</h3>
+      <div class="feed" id="ansFeed"></div>
     </div>
   </div>
 </section>
 <section id="view-board" hidden>
-  <div class="card">
-    <div class="row"><button class="btn red" type="button" id="writeBtn" style="flex:1">쪽지 걸기</button><button class="btn ghost" type="button" id="inboxBtn">내 쪽지</button></div>
-    <h3>익명 쪽지</h3>
-    <div class="feed" id="treeFeed"></div>
-    <h3>장식에 적힌 한 줄</h3>
-    <div class="feed" id="ansFeed"></div>
-  </div>
+  <div class="fdh"><label class="btn red" for="drvPick" id="feedUp">사진 올리기</label><a class="btn ghost" href="#booth">네 컷 찍기</a></div>
+  <button class="btn lnk" type="button" id="bestBtn" hidden>오늘의 베스트 보기</button>
+  <button class="btn red" type="button" id="feedNew" hidden></button>
+  <div id="feed"></div>
+  <p class="card" id="feedNo">아직 사진이 없어요. 첫 사진을 올려 주세요.</p>
 </section>
 <section id="view-about" hidden><div class="card" id="aboutBox"></div></section>
 
@@ -256,8 +261,9 @@ button.opt:active{transform:translateY(2px);box-shadow:none}
       <div id="resume" hidden><button class="btn red" type="button" id="resumeBtn" style="width:100%">이어서 꾸미기</button><button class="btn lnk" type="button" id="againBtn" style="width:100%;margin-top:4px">새로 찍기</button></div>
     </div>
     <div class="card" id="drv" hidden></div>
-    <div class="card">
-      <div class="alh"><h3 style="font-size:22px">파티 앨범</h3><button class="btn lnk" type="button" id="bestBtn" hidden>베스트 보기</button></div>
+    <a class="btn ghost" id="toBoard" href="#board">게시판에서 사진 보기</a>
+    <div class="card alb">
+      <div class="alh"><h3 style="font-size:22px">파티 앨범</h3></div>
       <div id="album" style="margin-top:10px"></div>
     </div><input class="vh" type="file" id="drvPick" accept="image/*,video/*" multiple tabindex="-1">
   </div>
@@ -577,6 +583,21 @@ main{padding-top:12px!important}
 @media(min-width:900px){#home{max-width:none;display:block;columns:3;column-gap:16px}#home>.card{break-inside:avoid;margin:0 0 16px;max-width:none}.tv .its{gap:6px}.tv .its button{min-height:0;flex-direction:row;align-items:center;padding:6px 8px;gap:8px}.tv .its small{display:none}.tv .its img{width:30px!important;height:30px!important;flex:none}.tv .its b{font-size:17px}.tv .blk2{padding:0 14px 12px!important}
  body[data-tab=tree].tv main{display:grid;grid-template-columns:520px minmax(0,1fr);gap:22px;align-items:start}body[data-tab=tree].tv #seg{grid-column:1/-1;width:560px}body[data-tab=tree].tv #view-board .card{max-width:none}}
 .tv #seg a{min-height:44px;flex-direction:row;gap:7px}.tv #pickBtn,.tv #view-tree .hint,.tv #view-board .row{display:none!important}
+/* 게시판 피드 */
+#view-board{max-width:560px;margin:0 auto}.fdh{display:flex;gap:8px;margin-bottom:6px}.fdh .btn{flex:1;margin:0}#view-board #bestBtn{display:block;margin:0 auto 8px;color:#f6e6c8;background:none;min-height:44px}#view-board #bestBtn[hidden]{display:none}
+#feed{display:grid;gap:16px;margin-top:8px}.post{padding:12px 14px 8px!important;scroll-margin-top:12px;overflow-anchor:auto}
+.ph1{display:flex;align-items:center;gap:9px;margin-bottom:9px;min-height:40px}.ph1 b{font:700 19px var(--disp)}.ph1 small{color:var(--mute);font-size:14px}.ph1 .dl{margin-left:auto;min-height:44px}
+.ppic{appearance:none;border:0;padding:0;display:block;width:100%;background:#2a0a10;border-radius:9px;overflow:hidden;cursor:zoom-in}.ppic img{display:block;width:100%;aspect-ratio:var(--r);object-fit:cover;margin:0 auto}
+.tall .ppic{padding:14px 0;background:radial-gradient(120% 70% at 50% 30%,#7a1a28,#3d0913 70%,#240409)}.tall .ppic img{width:62%;box-shadow:0 8px 24px rgba(0,0,0,.55)}.big .ppic{cursor:zoom-out}.tall.big .ppic{padding:0}.tall.big .ppic img{width:100%}
+.ph2{display:flex;align-items:center;gap:8px;min-height:50px}.ph2 .ht{font-size:19px;margin-left:-8px}.ph2 .ht svg{width:30px;height:30px}.ph2 span{font-size:14.5px;color:var(--mute);min-width:0;overflow-wrap:anywhere}
+.more{display:block;min-height:40px!important;padding:0!important}.post .pvw{position:static;background:none;border-top:1px solid #e6dabf;padding:9px 0 6px}.post .pvw .btn{min-height:46px;padding:6px 14px}
+#feedNew{position:sticky;top:10px;z-index:4;display:block;margin:0 auto;box-shadow:0 6px 18px rgba(0,0,0,.5)}#feedNew[hidden]{display:none}#feedNo{text-align:center}
+/* 트리 화면 아래에 쪽지 */
+#view-tree .wrap{gap:14px!important}#view-tree .row{flex-wrap:nowrap;margin-top:10px}#view-tree .hint{margin:0!important}#view-tree h3{font:700 21px var(--disp);margin:0}#view-tree #ansFeed+h3,#view-tree .feed+h3{margin-top:22px}#view-tree .feed{max-height:none;overflow:visible;padding:0;margin-top:10px}
+.alb{display:none}.tv .alb{display:block}#toBoard{max-width:560px;width:100%}.tv #toBoard{display:none}
+@media(min-width:900px){body[data-tab=tree].tv main{display:block!important}.tv #view-tree .wrap{max-width:none;grid-template-columns:520px minmax(0,1fr)!important;align-items:start}body[data-tab=tree].tv #seg{margin:0 0 14px}.tv #view-board{max-width:none}.tv #feed{display:block;columns:3;column-gap:16px}.tv .post{break-inside:avoid;margin-bottom:16px}.tv .fdh{display:none}}
+.tv #view-tree .row{display:none!important}
+.tv #view-booth .wrap>*{min-width:0}
 </style>
 <div id="ed" hidden role="region" aria-label="네 컷 꾸미기" data-tool="frame">
   <div class="edtop">
@@ -601,7 +622,7 @@ main{padding-top:12px!important}
 <div id="edFin" hidden role="dialog" aria-modal="true" aria-label="완성된 네 컷">
   <div class="edtop"><button class="ib" type="button" id="finX" aria-label="계속 꾸미기"></button></div>
   <div class="pic"><img id="finImg" alt="완성된 크리스마스 네 컷 사진"></div>
-  <div class="do"><button class="edgo" type="button" id="hangBtn">파티 앨범에 걸기</button><button class="edgo alt" type="button" id="saveBtn">내 폰에 저장</button><label id="finOrig"><input type="checkbox" id="origOn" checked>원본 네 장도 드라이브에 모으기</label><p id="finNote"></p></div>
+  <div class="do"><button class="edgo" type="button" id="hangBtn">게시판에 올리기</button><button class="edgo alt" type="button" id="saveBtn">내 폰에 저장</button><label id="finOrig"><input type="checkbox" id="origOn" checked>원본 네 장도 드라이브에 모으기</label><p id="finNote"></p></div>
 </div>
 <input class="vh" type="file" id="faceFile" accept="image/*" tabindex="-1"><input class="vh" type="file" id="artFile" accept="image/*" tabindex="-1"><input class="vh" type="file" id="bgFile" accept="image/*" tabindex="-1"><input class="vh" type="file" id="repFile" accept="image/*" tabindex="-1">
 <div id="camBox" hidden>
@@ -708,7 +729,7 @@ const SCENES=[
 {t:"한정선 재료 고르기",who:"다연이 만들어 온 재료를 점수 순서대로",mc:"다연이 집에서 준비해 온 재료예요. 박수 한 번 치고, 지금 점수 순서대로 재료를 하나씩 먼저 고릅니다. 끝나면 꼴찌가 1등에게 히든 토핑을 올려요.",rank:1,next:["game:topping","히든 토핑 뽑기"]},
 {t:"배달 봉투 추리전",who:"봉투는 열지 않기. 무게, 향, 짧은 설명만",mc:"배달이 도착했어요. 봉투를 열지 말고 무게와 향, 팀의 짧은 설명만 듣고 고릅니다. 거짓말은 허용이에요. 점수 높은 팀부터 고르세요.",rank:1,next:["game:teams","팀과 제약 보기"]},
 {t:"케이크 타임",who:"초를 켜고, 사진 먼저",mc:"케이크를 자를 시간이에요. 달콤한 건 케이크까지입니다. 다음 질문은 설탕을 빼겠습니다.",next:["game:anon","익명 질문 시작"]},
-{t:"크리스마스 네 컷",who:"영상 한 번이면 네 컷이 나와요",mc:"포토부스를 엽니다. 폰에서 영상을 8초쯤 찍으면 네 컷이 자동으로 나와요. 앨범에 걸면 이 화면에 떠요.",tab:"booth",tabL:"네 컷 찍으러 가기"},
+{t:"크리스마스 네 컷",who:"영상 한 번이면 네 컷이 나와요",mc:"포토부스를 엽니다. 폰에서 영상을 8초쯤 찍으면 네 컷이 자동으로 나와요. 게시판에 올리면 이 화면에도 떠요.",tab:"booth",tabL:"네 컷 찍으러 가기"},
 {t:"진실과 거짓의 선물 교환",who:"점수 높은 사람부터 고르거나 빼앗기",mc:"각자 선물을 사실 하나, 거짓 하나를 섞어 한 줄로 소개해 주세요. 점수 높은 순서대로 새 선물을 열거나 남의 선물을 빼앗아요. 한 선물은 두 번까지만 빼앗을 수 있어요.",rank:1},
 {t:"오늘의 마무리",who:"22시. 수고했어요",mc:"오늘 하루를 정리할 시간이에요. 기록지를 뽑아서 단톡방에 남겨 두세요.",rank:1,next:["sheet","오늘의 기록지 보기"]},
 {t:"{f}에게 한마디",who:"{f}의 창가",mc:"{f}의 하늘에 별을 띄울 시간이에요. 한마디가 별 하나가 돼요. {f}도 자기 링크로 들어와 읽고 답장할 수 있어요.",tab:"yunjung",tabL:"한마디 남기러 가기"},
@@ -793,7 +814,7 @@ const TABS=["plan","tree","board","about","games","booth","yunjung","score"];
 let raf=0;function render(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})}
 function draw(){
   const tab=TABS.includes(location.hash.slice(1))?location.hash.slice(1):"tree";
-  for(const t of TABS)$("#view-"+t).hidden=t!==tab&&!(t==="board"&&tab==="tree"&&tv);drawSeg(tab);
+  for(const t of TABS)$("#view-"+t).hidden=t!==tab;drawSeg(tab);
   document.querySelectorAll(".tab").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+(SEG.some(g=>g[0]===tab)?"tree":tab)));
   document.body.classList.toggle("tv",tv);
   const st={wait:"연결 중이에요. 지금 한 것도 저장돼요.",live:"모든 화면이 같이 바뀌는 중",local:"아직 이 기기에서만 보여요.",view:"저장이 막혀 있어요. 데이터베이스가 테스트 모드인지 확인해 주세요.",lost:"연결이 끊겼어요. 다시 연결하는 중이에요."}[mode];$("#fbBtn").hidden=!(mode==="local"&&!tv);
@@ -810,7 +831,7 @@ function draw(){
   const nb=$("#nowBar");nb.hidden=!(!tv&&can()&&tab!=="games"&&tab!=="plan"&&sg.game&&sg.at&&sg.at!==seenAt&&$("#modal").hidden);
   if(!nb.hidden)nb.textContent="지금 "+gameTitle(sg)+" 하는 중. 눌러서 같이 하기";
   const fd=C.stage.feed;if(fd&&fd.at!==feedAt){feedAt=fd.at;if(Date.now()-fd.at<15000)toast(fd.t)}
-  ({plan:drawPlan,tree:drawTree,board:drawTree,about:drawAbout,games:drawStage,booth:drawBooth,yunjung:drawYj,score:drawScore})[tab]();showEd();drawCompose();susCheck();shhOnce();drawPv();
+  ({plan:drawPlan,tree:drawTree,board:()=>drawFeed(),about:drawAbout,games:drawStage,booth:drawBooth,yunjung:drawYj,score:drawScore})[tab]();showEd();drawCompose();susCheck();shhOnce();drawPv();
 }
 $("#nowBar").onclick=()=>{location.hash="#games"};
 const stageKey=s=>s.game==="intro"?s.a:s.game==="scene"?"scene:"+s.sc:s.game==="secret"&&s.phase==="r"?"settle":s.game?"game:"+s.game:"";
@@ -829,7 +850,7 @@ const GUIDE={
 "scene:4":{need:"다연이 만들어 온 한정선 재료, 접시",steps:["화면의 점수 순서대로 한 명씩 기본 재료를 하나 고릅니다.","모두 고르면 각자 한 점을 만듭니다.","아래 버튼으로 히든 토핑을 뽑아, 꼴찌가 1등의 한 점에 올립니다.","가장 그럴듯한 한 점과 가장 의외인 조합을 손가락으로 뽑습니다."]},
 "scene:5":{need:"도착한 배달 봉투 세 개",steps:["봉투는 열지 않고 가운데에 모읍니다.","팀마다 30초씩 자기 봉투를 설명합니다. 거짓말해도 됩니다.","무게와 향만 확인하고, 점수 높은 팀부터 먹을 봉투를 고릅니다.","다 고르면 열어 보고, 팀 화면에서 제약을 공개합니다."],pts:"가장 탐난 봉투의 팀에게 점수 탭에서 2점씩"},
 "scene:6":{need:"케이크, 초, 접시",steps:["초를 켜고 사진부터 찍습니다.","케이크를 나눕니다.","먹으면서 아래 버튼으로 익명 질문을 시작합니다."]},
-"scene:7":{need:"각자 폰",steps:["폰 아래 메뉴에서 네 컷을 누릅니다.","영상 버튼을 누르고 8초쯤 찍으며 2초마다 포즈를 바꿉니다.","프레임을 고르고 파티 앨범에 걸기를 누릅니다.","걸린 사진은 이 화면에 뜹니다."]},
+"scene:7":{need:"각자 폰",steps:["폰 아래 메뉴에서 네 컷을 누릅니다.","영상 버튼을 누르고 8초쯤 찍으며 2초마다 포즈를 바꿉니다.","프레임을 고르고 게시판에 올리기를 누릅니다.","걸린 사진은 이 화면에 뜹니다."]},
 "scene:8":{need:"각자 준비한 선물",steps:["그 전까지 뭘 샀는지 말하지 않습니다. 한 명씩 사실 하나, 거짓 하나를 섞어 한 줄로 소개합니다.","화면의 점수 순서대로 새 선물을 열거나 남이 연 선물을 빼앗습니다.","빼앗긴 사람은 새 선물을 열거나 다른 선물을 빼앗습니다.","한 선물은 두 번까지만 빼앗을 수 있습니다."]},
 "scene:9":{need:"없음",steps:["아래 버튼으로 오늘의 기록지를 엽니다.","글로 복사해서 단톡방에 올립니다.","다 같이 정리하고 마무리합니다."]},
 "scene:10":{need:"각자 폰",steps:["폰 아래 메뉴에서 트리를 누르고, 위쪽의 윤정이를 누릅니다.","별 하나 띄우기를 눌러 {f}에게 한마디를 적습니다.","전용 링크 보내기를 눌러 {f}를 창가로 부릅니다. 카드 한 장으로 저장해 보내도 됩니다."]},
@@ -865,7 +886,7 @@ function planItem(a){for(const b of PLAN)for(const it of b.items)if(it[0]===a)re
 function curBlock(){const d=new Date(),hr=d.getHours()+d.getMinutes()/60;let c=0;PLAN.forEach((b,i)=>{if(hr>=b.a)c=i});return c}
 function nextItem(){const done=C.stage.done||{},cb=curBlock();for(let i=cb;i<PLAN.length;i++)for(const it of PLAN[i].items)if(!done[it[0]]&&it[0]!=="sheet")return it;return null}
 function run(a){
-  if(a==="sheet")return sheet();if(a==="vow")return vowBoard();if(a==="about")return aboutForm();if(a==="album"){location.hash="#booth";setTimeout(()=>$("#album").scrollIntoView({block:"center"}),300);return}
+  if(a==="sheet")return sheet();if(a==="vow")return vowBoard();if(a==="about")return aboutForm();if(a==="album"){goTab("board");return}
   put("stage","done",{...(C.stage.done||{}),[a]:Date.now()});
   if(a==="settle")setStage({game:"secret",phase:"r",n:uid()});
   else if(a.startsWith("scene:")){clearVotes();setStage({game:"scene",sc:+a.slice(6),phase:"q",n:uid()})}
@@ -1688,7 +1709,7 @@ $("#edGo").onclick=async()=>{
 };
 $("#finX").onclick=()=>{$("#edFin").hidden=true};
 function drawFin(){
-  $("#hangBtn").hidden=!assets;$("#hangBtn").textContent=can()?"파티 앨범에 걸기":"이름 넣고 앨범에 걸기";$("#finOrig").hidden=!(assets&&drv());
+  $("#hangBtn").hidden=!assets;$("#hangBtn").textContent=can()?"게시판에 올리기":"이름 넣고 게시판에 올리기";$("#finOrig").hidden=!(assets&&drv());
   $("#finNote").textContent=assets&&drv()?"걸면 완성본이 파티 주인의 구글 드라이브에도 모여요. 폴더 링크는 파티가 끝나면 다 같이 받아요.":"저장이 안 되면 사진을 길게 눌러 저장하세요.";
 }
 const fname=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return z(d.getMonth()+1)+z(d.getDate())+"-"+z(d.getHours())+z(d.getMinutes())};
@@ -1696,12 +1717,12 @@ $("#saveBtn").onclick=()=>{if(!dl||!stripBlob)return;dl.save({filename:"christma
 $("#hangBtn").onclick=async()=>{
   if(!assets||!stripBlob)return;
   if(!can()){edOpen=false;render();scrollTo(0,0);$("#joinName").focus();toast("이름을 넣고 이어서 꾸미기를 누르면 그대로 있어요");return}
-  const b=$("#hangBtn");b.disabled=true;b.textContent="거는 중이에요";
+  const b=$("#hangBtn");b.disabled=true;b.textContent="올리는 중이에요";
   try{
     // 앨범에는 가벼운 사진, 드라이브에는 큰 사진
     await hangPh(paint(frameSel,lay,1.25,{final:true}));
     if(drv()){drvAdd(stripBlob,"cut","jpg");if($("#origOn").checked)for(const s of shots)drvAdd(s._file||await jpg(s,.94),"orig")}
-    toast("파티 앨범에 걸었어요");resetShots();
+    toast("게시판에 올렸어요");resetShots();if(!tv)goTab("board");
   }catch(e){toast("올리지 못했어요. "+(e&&e.message?e.message:"잠시 뒤 다시 해주세요."))}
   b.disabled=false;drawFin();render();
 };
@@ -1722,7 +1743,6 @@ const phRank=()=>phL().map(p=>({...p,l:lkOf(p.id).length,c:cmOf(p.id).length})).
 const cmRank=()=>phL().flatMap(p=>cmOf(p.id).map(c=>({...c,l:lkOf(c.id).length}))).filter(c=>c.l).sort((a,b)=>b.l-a.l||a.at-b.at);
 function drawAlbum(){
   const L=phL(),sig=L.map(p=>p.id+lkOf(p.id).length+"."+cmOf(p.id).length).join()+tv;if(sig===albumSig)return;albumSig=sig;
-  $("#bestBtn").hidden=!phRank().length;
   keepX($("#album"),...(L.length?L.map(p=>h("button",{type:"button","aria-label":who(p.by)+"의 사진 크게 보기",onclick:()=>openPh(p.id)},h("img",{src:phT(p),alt:"",loading:"lazy"}),lkOf(p.id).length+cmOf(p.id).length?cnt2(lkOf(p.id).length,cmOf(p.id).length):null)):[h("p",{class:"mute",style:"grid-column:1/-1"},"아직 걸린 사진이 없어요. 네 컷을 찍거나 사진을 올리면 여기에 걸려요.")]));
 }
 let pvId="",pvSig="";
@@ -1732,7 +1752,7 @@ function openPh(id){
   const inp=h("input",{type:"text",id:"pvT",maxlength:80,autocomplete:"off","aria-label":"댓글",placeholder:"댓글 달기"}),send=()=>{const t=inp.value.trim().slice(0,80),w=meNow();if(!t||!w)return;if(Object.keys(C.cmts||{}).length>=1500)return toast("댓글이 너무 많아요!");put("cmts",uid(),{p:id,by:w,t,at:Date.now()});inp.value="";const c=$("#pvC");c.lastElementChild&&c.lastElementChild.scrollIntoView({block:"nearest"})};
   inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();send()}});
   modal(h("div",{class:"pv"},h("div",{class:"pvp"},h("img",{id:"pvI",src:photoSrc(p),alt:who(p.by)+"의 사진",onclick:e=>e.target.classList.toggle("full")}),i>0?go(-1):null,i<L.length-1?go(1):null),h("div",{id:"pvH"}),h("div",{id:"pvC"}),tv?null:h("div",{class:"pvw"},inp,btn("남기기",send,"red")),
-    p.by===me&&can()?btn("앨범에서 내리기",()=>{for(const c of cmOf(id)){for(const l of lkOf(c.id))del("likes",c.id+"_"+l.by);del("cmts",c.id)}for(const l of lkOf(id))del("likes",id+"_"+l.by);del("photos",id);if(assets)for(const a of[p.a,p.s])a&&assets.delete(a).catch(()=>{});closeModal()},"lnk"):null));drawPv();
+    p.by===me&&can()?btn("게시판에서 내리기",()=>{dropPh(p);closeModal()},"lnk"):null));drawPv();
 }
 function drawPv(){
   if(!$("#pvC")||$("#modal").hidden)return;const p=phL().find(q=>q.id===pvId);if(!p)return closeModal();
@@ -1745,19 +1765,58 @@ function drawPv(){
 // 순위: 하트, 그다음 댓글 수
 function bestBox(){
   const P3=phRank().slice(0,3),C3=cmRank().slice(0,3);
-  return h("div",{class:"best"},P3.length?h("div",{class:"bp"},P3.map((p,i)=>h("button",{type:"button",class:"b"+i,onclick:()=>openPh(p.id)},h("img",{src:phT(p),alt:who(p.by)+"의 사진"}),h("b",{},(i+1)+"위 "+who(p.by)),cnt2(p.l,p.c)))):h("p",{class:"mute"},"아직 하트가 없어요. 마음에 드는 사진에 하트를 눌러 주세요."),
-    C3.length?h("h4",{},"베스트 댓글"):null,...C3.map((c,i)=>h("button",{type:"button",class:"bc",onclick:()=>openPh(c.p)},h("i",{},String(i+1)),h("span",{},c.t,h("small",{},who(c.by))),h("span",{class:"bd"},gIc(HEART,1),String(c.l)))));
+  return h("div",{class:"best"},P3.length?h("div",{class:"bp"},P3.map((p,i)=>h("button",{type:"button",class:"b"+i,onclick:()=>goPost(p.id)},h("img",{src:phT(p),alt:who(p.by)+"의 사진"}),h("b",{},(i+1)+"위 "+who(p.by)),cnt2(p.l,p.c)))):h("p",{class:"mute"},"아직 하트가 없어요. 마음에 드는 사진에 하트를 눌러 주세요."),
+    C3.length?h("h4",{},"베스트 댓글"):null,...C3.map((c,i)=>h("button",{type:"button",class:"bc",onclick:()=>goPost(c.p)},h("i",{},String(i+1)),h("span",{},c.t,h("small",{},who(c.by))),h("span",{class:"bd"},gIc(HEART,1),String(c.l)))));
 }
 $("#bestBtn").onclick=()=>modal(h("h3",{style:"font-size:26px;margin-bottom:12px"},"오늘의 베스트"),bestBox());
 
+
+/* ===== 게시판: 사진, 하트, 댓글이 그 자리에서 다 보이는 피드 ===== */
+function dropPh(p){for(const c of cmOf(p.id)){for(const l of lkOf(c.id))del("likes",c.id+"_"+l.by);del("cmts",c.id)}for(const l of lkOf(p.id))del("likes",p.id+"_"+l.by);del("photos",p.id);if(assets)for(const a of[p.a,p.s])a&&assets.delete(a).catch(()=>{})}
+const feedEl=new Map();let feedTop=0;
+const feedIO=new IntersectionObserver(es=>{let n=0;for(const e of es)if(e.isIntersecting&&!e.target._v){e.target._v=true;feedIO.unobserve(e.target);n++}if(n)drawFeed()},{rootMargin:"900px 0px"});
+const htBtn=(t,by,l,id)=>{const on=l.some(q=>q.by===id);return h("button",{type:"button",class:"ht"+(on?" on":""),"aria-pressed":on?"true":"false","aria-label":"하트 "+l.length+"개",onclick:()=>{if(!on&&by!==id)chime([1319,1760]);likeIt(t,by)}},gIc(HEART,on),String(l.length))};
+function mkPost(p){
+  const im=h("img",{src:BLANK,alt:who(p.by)+"의 사진"}),box=h("button",{type:"button",class:"ppic","aria-label":"사진 크게 보기",onclick:()=>el.classList.toggle("big")},im),H=h("div",{class:"ph1"}),B=h("div",{class:"ph2"}),K=h("div",{class:"ph3"});
+  const shape=r=>{box.style.setProperty("--r",(1/r).toFixed(4));el.classList.toggle("tall",r>1.7)};
+  const inp=h("input",{type:"text",maxlength:80,autocomplete:"off",enterkeyhint:"send","aria-label":who(p.by)+"의 사진에 댓글 달기",placeholder:"댓글 달기"}),go=btn("남기기",()=>{const t=inp.value.trim().slice(0,80),w=meNow();if(!w)return;if(!t){inp.focus();return}if(Object.keys(C.cmts||{}).length>=1500)return toast("댓글이 너무 많아요!");el._all=true;put("cmts",uid(),{p:p.id,by:w,t,at:Date.now()});inp.value=""},"red");
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();go.click()}});
+  const el=h("article",{class:"card post"},H,box,B,K,tv?null:h("div",{class:"pvw"},inp,go));im.addEventListener("load",()=>{if(im.src!==BLANK&&im.naturalWidth>1&&!p.r&&im._full)shape(im.naturalHeight/im.naturalWidth)});
+  shape(p.r>.2&&p.r<6?p.r:1.33);Object.assign(el,{_im:im,_H:H,_B:B,_K:K,_s:"",_inp:inp});feedIO.observe(el);return el;
+}
+function drawPost(p,el){
+  if(el._v){const s=photoSrc(p),u=s===BLANK?phT(p):s;if(el._im.src!==u){el._im._full=s!==BLANK;el._im.src=u}}
+  const id=abMe(),l=lkOf(p.id),cs=cmOf(p.id),sig=[id,who(p.by),el._all,el._d,...l.map(q=>q.by),"|",...cs.map(c=>c.id+lkOf(c.id).map(q=>q.by))].join();if(sig===el._s)return;el._s=sig;
+  const d=new Date(p.at),mine=p.by===me&&can();
+  el._H.replaceChildren(av(p.by,36),h("b",{},who(p.by)),h("small",{},d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")),...(mine?[h("button",{type:"button",class:"dl",onclick:()=>{if(el._d)return dropPh(p);el._d=1;drawFeed();setTimeout(()=>{el._d=0;drawFeed()},4000)}},el._d?"한 번 더 누르면 내려가요":"내리기")]:[]));
+  el._B.replaceChildren(htBtn(p.id,p.by,l,id),h("span",{},l.length?l.map(q=>who(q.by)).join(", ")+" 님이 좋아해요":tv||mine?"":"첫 하트를 눌러 주세요"));
+  const hid=el._all?0:Math.max(0,cs.length-6);
+  el._K.replaceChildren(...[hid?h("button",{type:"button",class:"dl more",onclick:()=>{el._all=true;drawFeed()}},"이전 댓글 "+hid+"개 더 보기"):null,...cs.slice(hid).map(c=>{const cl=lkOf(c.id);return h("div",{class:"cm"},h("span",{},h("b",{},who(c.by)),c.t,c.by===id?h("button",{type:"button",class:"dl",onclick:()=>{for(const q of cl)del("likes",c.id+"_"+q.by);del("cmts",c.id)}},"지우기"):null),htBtn(c.id,c.by,cl,id))})].filter(Boolean));
+}
+function drawFeed(force){
+  if($("#view-board").hidden)return;
+  const L=phL(),box=$("#feed"),ids=new Set(L.map(p=>p.id));
+  for(const[id,el]of feedEl)if(!ids.has(id)){feedIO.unobserve(el);el.remove();feedEl.delete(id)}
+  // 아래쪽을 보거나 댓글을 쓰는 중이면 새 사진을 끼워 넣지 않고 버튼으로 알린다
+  const fresh=L.filter(p=>!feedEl.has(p.id)),busy=force!==true&&feedEl.size&&!tv&&(scrollY>500||[...feedEl.values()].some(e=>e._inp.value||e._inp===document.activeElement)),wait=busy?fresh.filter(p=>p.by!==me):[];
+  $("#feedNew").hidden=!wait.length;$("#feedNew").textContent="새 사진 "+wait.length+"장 보기";
+  const w=new Set(wait.map(p=>p.id));let prev=null;
+  for(const p of L){if(w.has(p.id))continue;let el=feedEl.get(p.id);if(!el){el=mkPost(p);feedEl.set(p.id,el);prev?prev.after(el):box.prepend(el)}prev=el;drawPost(p,el)}
+  $("#feedNo").hidden=!!L.length;$("#bestBtn").hidden=!phRank().length;$("#feedUp").hidden=!drv()||tv;
+  if(!w.size&&L.length&&L[0].at>feedTop){feedTop=L[0].at;LS.set("xmas.feed",feedTop)}
+}
+const feedNew=()=>{const t=LS.get("xmas.feed")||0;return phL().filter(p=>p.at>t&&p.by!==me).length};
+$("#feedNew").onclick=()=>{scrollTo(0,0);drawFeed(true)};
+function goPost(id){closeModal();goTab("board");setTimeout(()=>{drawFeed(true);const e=feedEl.get(id);if(e)e.scrollIntoView({block:"start"})},250)}
+
 // 앨범용으로 가볍게 줄인다
 function small(im,mw,mh,cover){const w=im.naturalWidth||im.width,q=im.naturalHeight||im.height,s=cover?Math.max(mw/w,mh/q):Math.min(1,mw/w,mh/q),c=document.createElement("canvas");c.width=cover?mw:Math.round(w*s);c.height=cover?mh:Math.round(q*s);const x=c.getContext("2d");x.imageSmoothingQuality="high";x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,cover?(mw-w*s)/2:0,cover&&q/w<1.6?(mh-q*s)/2:0,w*s,q*s);return c}
-async function hangPh(cv,k){const a=await assets.upload(await jpg(cv,.84));let s="";try{s=(await assets.upload(await jpg(small(cv,300,400,1),.78))).id}catch(e){}const o={a:a.id,by:me,at:Date.now()};if(s)o.s=s;if(k)o.k=k;put("photos",uid(),o)}
+async function hangPh(cv,k){const a=await assets.upload(await jpg(cv,.84));let s="";try{s=(await assets.upload(await jpg(small(cv,300,400,1),.78))).id}catch(e){}const o={a:a.id,by:me,at:Date.now(),r:+(cv.height/cv.width).toFixed(3)};if(s)o.s=s;if(k)o.k=k;put("photos",uid(),o)}
 async function addFree(fs){
   let big=0,bad=0,n=0;const im=[];for(const f of fs){if(f.size>25e6){big++;continue}drvAdd(f,"free");if(/^image\//.test(f.type||""))im.push(f)}
   if(big)toast(big+"개는 25MB가 넘어서 못 올려요. 단톡방으로 보내 주세요.");
   for(const f of im){const u=URL.createObjectURL(f);try{const i=new Image();i.src=u;await i.decode();await hangPh(small(i,1400,1400),"one");n++}catch(e){bad++}URL.revokeObjectURL(u)}
-  if(n)toast("앨범에 "+n+"장 걸었어요"+(bad?". "+bad+"장은 드라이브에만 있어요":""));
+  if(n)toast("게시판에 "+n+"장 올렸어요"+(bad?". "+bad+"장은 드라이브에만 있어요":""));
 }
 // 사진 원본 주소를 기다렸다가 돌려준다
 async function phLoad(p){for(let i=0;i<40;i++){const s=photoSrc(p);if(s!==BLANK){const im=new Image();im.src=s;await im.decode();return im}await new Promise(r=>setTimeout(r,250))}return null}
@@ -1789,7 +1848,7 @@ async function bestCard(){
 }
 let talkRun=false;
 async function saveTalk(){
-  if(talkRun||!drv())return;const L=phL();if(!L.length)return toast("아직 앨범에 사진이 없어요.");talkRun=true;toast("사진 "+L.length+"장을 댓글과 함께 저장하고 있어요. 화면을 켜 두세요.");
+  if(talkRun||!drv())return;const L=phL();if(!L.length)return toast("아직 올린 사진이 없어요.");talkRun=true;toast("사진 "+L.length+"장을 댓글과 함께 저장하고 있어요. 화면을 켜 두세요.");
   const R=phRank().filter(p=>p.l).map(p=>p.id);let bad=0;const z=n=>String(n).padStart(2,"0"),add=(b,name)=>{dq.push({blob:b,kind:"talk",t:"image/jpeg",name});drvGo()};
   try{const b=await bestCard();if(b)add(b,"00_오늘의 베스트.jpg")}catch(e){bad++}
   for(const p of L){try{const r=R.indexOf(p.id),d=new Date(p.at);add(await talkCard(p,r<0?99:r),z(d.getHours())+z(d.getMinutes())+"_"+who(p.by).replace(/[^\p{L}\p{N} _-]/gu,"")+"_"+p.id.slice(-5)+".jpg")}catch(e){bad++}await new Promise(r=>setTimeout(r,30))}
@@ -1821,7 +1880,7 @@ function drawDrv(){
   const tot=dq.length+dDone+dBad.length,k=[h("h3",{},"파티 사진 모으기")];
   if(!u)k.push(h("p",{class:"mute",style:"margin:6px 0 12px"},"파티 주인이 구글 드라이브를 연결하면 다 같이 찍은 사진이 한 폴더에 모여요."),btn("내 드라이브 연결하기",drvSetup,"ghost"));
   else{
-    k.push(h("p",{class:"mute",style:"margin:6px 0 12px"},"올리면 아래 앨범에 걸리고, 원본은 윤기의 드라이브에 모여요."));
+    k.push(h("p",{class:"mute",style:"margin:6px 0 12px"},"올리면 게시판에 뜨고, 원본은 윤기의 드라이브에 모여요."));
     if(!tv)k.push(h("label",{class:"btn red",for:"drvPick",style:"width:100%"},"사진 올리기"));
     if(dRun)k.push(h("div",{class:"bar"},h("i",{style:"transform:scaleX("+(tot?(dDone+dBad.length)/tot:0)+")"})),h("p",{class:"mute",role:"status",style:"margin:0"},tot+"장 중 "+(dDone+dBad.length)+"장 올렸어요. 끝날 때까지 이 화면을 켜 두세요."));
     if(!dRun&&dBad.length)k.push(btn("못 올린 "+dBad.length+"장 다시 올리기",()=>{dq.push(...dBad);dBad=[];dDone=0;drvGo()},"ghost"));
@@ -2219,10 +2278,10 @@ function drawHome(){
       o?h("div",{class:"its"},b.items.map(it=>h("button",{type:"button",class:it[0]===live?"live":dn[it[0]]?"dn":"",onclick:()=>run(it[0])},ico(it[0],null,64),h("b",{},F(it[2])),h("small",{},it[0]===live?"지금 하는 중":dn[it[0]]?"했어요":F(it[3]||""))))):null)})].filter(Boolean));
 }
 // 쓰는 쪽 위에 붙는 네 칸
-const SEG=[["tree","e01","트리"],["board","a01","게시판"],["yunjung","b05","윤정이"],["about","a14","나를 적는 칸"]];let segSig="";
+const SEG=[["tree","e01","트리"],["board","a03","게시판"],["yunjung","b05","윤정이"],["about","a14","나를 적는 칸"]];let segSig="";
 function drawSeg(tab){
-  const on=SEG.some(g=>g[0]===tab)&&!(yjMe&&!can());$("#seg").hidden=!on;if(!on)return;const id=abMe(),left=id?ABF.length-abN(id):0,sig=tab+left;if(sig===segSig)return;segSig=sig;
-  $("#seg").replaceChildren(...SEG.map(([t,im,n])=>h("a",{href:"#"+t,class:t===tab?"on":"","aria-current":t===tab?"page":"false"},h("img",{src:PURL[im],alt:""}),n,t==="about"&&left?h("em",{"aria-label":left+"개 남음"},String(left)):null)));
+  const on=SEG.some(g=>g[0]===tab)&&!(yjMe&&!can());$("#seg").hidden=!on;if(!on)return;const id=abMe(),left=id?ABF.length-abN(id):0,nw=tab==="board"?0:feedNew(),sig=tab+left+"."+nw;if(sig===segSig)return;segSig=sig;
+  $("#seg").replaceChildren(...SEG.map(([t,im,n])=>h("a",{href:"#"+t,class:t===tab?"on":"","aria-current":t===tab?"page":"false"},h("img",{src:PURL[im],alt:""}),n,t==="about"&&left?h("em",{"aria-label":left+"개 남음"},String(left)):t==="board"&&nw?h("em",{"aria-label":"새 사진 "+nw+"장"},String(nw)):null)));
 }
 function drawAbout(){
   const id=abMe(),a=id&&C.about[id]||{};$("#aboutBox").replaceChildren(h("h2",{},"나를 적는 칸"),hush("저녁에 퀴즈로 나와요. 뭐라고 적었는지는 비밀!"),...ABF.map(([k,l],i)=>h("button",{type:"button",class:"q",onclick:()=>aboutForm(i)},h("small",{},l),a[k]?h("b",{},a[k]):h("b",{class:"no"},"눌러서 적기"),a[k]?h("em",{},"고치기"):null)));
